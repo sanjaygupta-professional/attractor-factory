@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Infrastructure Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #ffffff;
+            --cream: #F7F6F5;
+            --cream-dark: #F3F1EF;
+            --cream-darker: #EEEDEA;
+            --warm-gray: #D9D9D9;
+            --warm-gray-dark: #898584;
+            --border: #D9D9D9;
+            --text-primary: #292C33;
+            --text-secondary: #6B7280;
+            --text-muted: #6A6A6A;
+            --text-light: #F8F7F6;
+            --teal: #487265;
+            --teal-light: #DDEFEF;
+            --teal-border: #568788;
+            --teal-dark: #407967;
+            --sage: #A0C3C4;
+            --olive: #AAB788;
+            --gold: #D4C68B;
+            --copper: #BC976A;
+            --bronze: #CAAB84;
+            --sand: #CB9F69;
+            --header-h: 55px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--white);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-h);
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 32px;
+            z-index: 1000;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .header-nav a {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 8px 20px;
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            transition: all 0.2s ease;
+        }
+
+        .header-nav a:hover {
+            border-color: var(--teal-border);
+            background: var(--cream);
+        }
+
+        /* Main Container */
+        .container {
+            margin-top: var(--header-h);
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            grid-template-rows: 1fr auto;
+            height: calc(100vh - var(--header-h));
+            gap: 0;
+        }
+
+        /* Controls Panel */
+        .controls {
+            grid-row: 1 / 3;
+            background: var(--cream);
+            padding: 24px;
+            overflow-y: auto;
+            border-right: 1px solid var(--border);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--teal);
+            font-weight: 600;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        /* Presets */
+        .presets {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .preset-card {
+            background: var(--white);
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .preset-card:hover {
+            border-color: var(--teal-border);
+        }
+
+        .preset-card.active {
+            background: var(--teal);
+            color: var(--text-light);
+            border-color: var(--teal);
+        }
+
+        .preset-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .preset-desc {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        /* Control Groups */
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: var(--cream-darker);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 16px;
+            font-size: 11px;
+            margin-left: 6px;
+            cursor: help;
+            position: relative;
+            color: var(--text-muted);
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: 24px;
+            top: -8px;
+            background: var(--white);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            width: 220px;
+            z-index: 1000;
+            border: 1px solid var(--border);
+            line-height: 1.4;
+            color: var(--text-primary);
+        }
+
+        /* Select Dropdowns */
+        select {
+            width: 100%;
+            padding: 10px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        select:hover,
+        select:focus {
+            border-color: var(--teal-border);
+            outline: none;
+        }
+
+        /* Diagram Container */
+        .diagram-container {
+            grid-column: 2;
+            grid-row: 1;
+            background: var(--white);
+            padding: 32px;
+            overflow: auto;
+            position: relative;
+        }
+
+        /* Provider Legend */
+        .provider-legend {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            padding: 6px 14px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            color: var(--text-primary);
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* Diagram */
+        .diagram {
+            position: relative;
+            min-height: 600px;
+            margin-bottom: 24px;
+        }
+
+        /* Cost Total */
+        .cost-total {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--cream);
+            padding: 16px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--copper);
+        }
+
+        .cost-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .cost-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--teal);
+        }
+
+        /* Service Box */
+        .service-box {
+            position: absolute;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            min-width: 160px;
+            transition: all 0.3s ease;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .service-icon {
+            font-size: 24px;
+        }
+
+        .service-name {
+            font-weight: 600;
+            font-size: 14px;
+            flex: 1;
+            color: var(--text-primary);
+        }
+
+        .service-role {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .service-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .service-cost {
+            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            color: var(--teal);
+        }
+
+        /* Provider Group */
+        .provider-group {
+            position: absolute;
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .provider-group-label {
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            opacity: 0.5;
+        }
+
+        /* Connections */
+        .connection {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .connection-line {
+            position: absolute;
+            background: var(--warm-gray);
+            opacity: 0.6;
+        }
+
+        .connection-arrow {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .connection-label {
+            position: absolute;
+            font-size: 10px;
+            color: var(--text-muted);
+            background: var(--white);
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--cream-darker);
+        }
+
+        /* Prompt Container */
+        .prompt-container {
+            grid-column: 2;
+            grid-row: 2;
+            background: var(--cream);
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .prompt-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .copy-btn {
+            background: var(--teal);
+            border: none;
+            color: var(--text-light);
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .copy-btn:hover {
+            background: var(--teal-dark);
+        }
+
+        .copy-btn.copied {
+            background: var(--olive);
+        }
+
+        .prompt-output {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            font-size: 14px;
+            white-space: pre-wrap;
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+                height: auto;
+            }
+
+            .controls {
+                grid-row: 1;
+                max-height: 400px;
+            }
+
+            .diagram-container {
+                grid-column: 1;
+                grid-row: 2;
+                min-height: 600px;
+            }
+
+            .prompt-container {
+                grid-column: 1;
+                grid-row: 3;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                padding: 0 16px;
+            }
+
+            .header-title {
+                font-size: 1rem;
+            }
+
+            .header-nav a {
+                font-size: 12px;
+                padding: 6px 14px;
+            }
+
+            .controls {
+                padding: 16px;
+            }
+
+            .diagram-container {
+                padding: 16px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+
+            .preset-card {
+                padding: 10px;
+            }
+
+            .preset-title {
+                font-size: 12px;
+            }
+
+            .preset-desc {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-title">RAG Infrastructure Explorer</div>
+        <nav class="header-nav">
+            <a href="index.html">Back to Home</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <h2>Presets</h2>
+            <div class="presets">
+                <div class="preset-card" data-preset="minimal">
+                    <div class="preset-title">Minimal (Free)</div>
+                    <div class="preset-desc">Free tier everything</div>
+                </div>
+                <div class="preset-card" data-preset="oci">
+                    <div class="preset-title">All OCI</div>
+                    <div class="preset-desc">Self-hosted on Oracle Cloud</div>
+                </div>
+                <div class="preset-card" data-preset="hybrid">
+                    <div class="preset-title">Production Hybrid</div>
+                    <div class="preset-desc">Vercel + OCI + managed services</div>
+                </div>
+                <div class="preset-card" data-preset="budget">
+                    <div class="preset-title">Student Budget</div>
+                    <div class="preset-desc">Mix of free + cheap paid</div>
+                </div>
+            </div>
+
+            <h2>1. Frontend & UI</h2>
+            <div class="control-group">
+                <label class="control-label">
+                    Frontend Host
+                    <span class="tooltip" data-tip="Where your web interface is deployed and served to users">?</span>
+                </label>
+                <select id="frontendHost">
+                    <option value="vercel">Vercel</option>
+                    <option value="github">GitHub Pages</option>
+                    <option value="oci-compute">OCI Compute</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label class="control-label">
+                    Framework
+                    <span class="tooltip" data-tip="JavaScript framework for building your UI">?</span>
+                </label>
+                <select id="framework">
+                    <option value="nextjs">Next.js</option>
+                    <option value="react">React SPA</option>
+                    <option value="html">Plain HTML</option>
+                </select>
+            </div>
+
+            <h2>2. Backend / API Layer</h2>
+            <div class="control-group">
+                <label class="control-label">
+                    Backend Host
+                    <span class="tooltip" data-tip="Where your API endpoints and business logic run">?</span>
+                </label>
+                <select id="backendHost">
+                    <option value="vercel-serverless">Vercel Serverless Functions</option>
+                    <option value="oci-compute">OCI Compute (VM)</option>
+                    <option value="railway">Railway</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label class="control-label">
+                    API Framework
+                    <span class="tooltip" data-tip="Framework for handling HTTP requests and routing">?</span>
+                </label>
+                <select id="apiFramework">
+                    <option value="nextjs-api">Next.js API Routes</option>
+                    <option value="express">Express.js</option>
+                    <option value="fastapi">FastAPI (Python)</option>
+                </select>
+            </div>
+
+            <h2>3. LangChain Orchestration</h2>
+            <div class="control-group">
+                <label class="control-label">
+                    LangChain Runtime
+                    <span class="tooltip" data-tip="Where LangChain code executes - can be co-located with backend or separate">?</span>
+                </label>
+                <select id="langchainRuntime">
+                    <option value="backend">Same as Backend</option>
+                    <option value="oci-vm">Separate OCI VM</option>
+                    <option value="langserve">LangServe on Railway</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label class="control-label">
+                    Chain Type
+                    <span class="tooltip" data-tip="LangChain pattern for retrieval and generation">?</span>
+                </label>
+                <select id="chainType">
+                    <option value="retrievalqa">RetrievalQA</option>
+                    <option value="conversational">ConversationalRetrievalChain</option>
+                    <option value="custom-lcel">Custom LCEL Chain</option>
+                </select>
+            </div>
+
+            <h2>4. Vector Database</h2>
+            <div class="control-group">
+                <label class="control-label">
+                    Vector DB
+                    <span class="tooltip" data-tip="Storage and search for document embeddings">?</span>
+                </label>
+                <select id="vectorDb">
+                    <option value="pinecone">Pinecone (managed)</option>
+                    <option value="weaviate">Weaviate Cloud</option>
+                    <option value="chroma">Chroma (self-hosted on OCI)</option>
+                    <option value="pgvector">pgvector on OCI PostgreSQL</option>
+                    <option value="qdrant">Qdrant Cloud</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label class="control-label">
+                    Embedding Model
+                    <span class="tooltip" data-tip="Converts text to vector embeddings">?</span>
+                </label>
+                <select id="embeddingModel">
+                    <option value="openai-embed">OpenAI text-embedding-3-small</option>
+                    <option value="cohere">Cohere embed-v3</option>
+                    <option value="hf-selfhosted">HuggingFace (self-hosted on OCI)</option>
+                </select>
+            </div>
+
+            <h2>5. LLM Provider</h2>
+            <div class="control-group">
+                <label class="control-label">
+                    LLM
+                    <span class="tooltip" data-tip="Large language model for generating answers">?</span>
+                </label>
+                <select id="llm">
+                    <option value="openai-gpt4o">OpenAI GPT-4o-mini</option>
+                    <option value="anthropic">Anthropic Claude Sonnet</option>
+                    <option value="gemini">Google Gemini Flash</option>
+                    <option value="ollama">Self-hosted on OCI (Ollama)</option>
+                </select>
+            </div>
+
+            <h2>6. Document Storage & Ingestion</h2>
+            <div class="control-group">
+                <label class="control-label">
+                    Source Documents
+                    <span class="tooltip" data-tip="Where your original documents are stored">?</span>
+                </label>
+                <select id="docStorage">
+                    <option value="github-repo">GitHub Repo</option>
+                    <option value="oci-object">OCI Object Storage</option>
+                    <option value="oci-filesystem">Local filesystem on OCI VM</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label class="control-label">
+                    Ingestion Pipeline
+                    <span class="tooltip" data-tip="How documents are processed and loaded into vector DB">?</span>
+                </label>
+                <select id="ingestion">
+                    <option value="batch-script">LangChain + batch script</option>
+                    <option value="serverless-trigger">Serverless function trigger</option>
+                    <option value="manual-ui">Manual upload UI</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="diagram-container">
+            <div class="provider-legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #292C33;"></div>
+                    <span>Vercel</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #487265;"></div>
+                    <span>GitHub</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #BC976A;"></div>
+                    <span>OCI</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #A0C3C4;"></div>
+                    <span>External API</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #AAB788;"></div>
+                    <span>Self-hosted</span>
+                </div>
+            </div>
+
+            <div class="diagram" id="diagram">
+                <div class="cost-total">
+                    <div class="cost-label">Est. Monthly Cost</div>
+                    <div class="cost-value" id="totalCost">$0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="prompt-container">
+            <div class="prompt-header">
+                <div class="prompt-title">Prompt Output</div>
+                <button class="copy-btn" id="copyBtn">Copy Prompt</button>
+            </div>
+            <div class="prompt-output" id="promptOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // State management
+            var state = {
+                frontendHost: 'vercel',
+                framework: 'nextjs',
+                backendHost: 'vercel-serverless',
+                apiFramework: 'nextjs-api',
+                langchainRuntime: 'backend',
+                chainType: 'retrievalqa',
+                vectorDb: 'pinecone',
+                embeddingModel: 'openai-embed',
+                llm: 'openai-gpt4o',
+                docStorage: 'github-repo',
+                ingestion: 'batch-script'
+            };
+
+            // Service metadata
+            var services = {
+                frontend: {
+                    vercel: { name: 'Vercel', icon: '▲', provider: 'vercel', cost: 0 },
+                    github: { name: 'GitHub Pages', icon: '🐙', provider: 'github', cost: 0 },
+                    'oci-compute': { name: 'OCI Compute', icon: '☁️', provider: 'oci', cost: 15 }
+                },
+                backend: {
+                    'vercel-serverless': { name: 'Vercel Functions', icon: '⚡', provider: 'vercel', cost: 0 },
+                    'oci-compute': { name: 'OCI VM', icon: '🖥️', provider: 'oci', cost: 15 },
+                    railway: { name: 'Railway', icon: '🚂', provider: 'external', cost: 5 }
+                },
+                langchain: {
+                    backend: { name: 'LangChain', icon: '🦜', provider: 'same', cost: 0 },
+                    'oci-vm': { name: 'LangChain', icon: '🦜', provider: 'oci', cost: 10 },
+                    langserve: { name: 'LangServe', icon: '🦜', provider: 'external', cost: 5 }
+                },
+                vectorDb: {
+                    pinecone: { name: 'Pinecone', icon: '🌲', provider: 'external', cost: 0 },
+                    weaviate: { name: 'Weaviate Cloud', icon: '🔷', provider: 'external', cost: 25 },
+                    chroma: { name: 'Chroma', icon: '🎨', provider: 'selfhosted', cost: 5 },
+                    pgvector: { name: 'pgvector', icon: '🐘', provider: 'oci', cost: 10 },
+                    qdrant: { name: 'Qdrant Cloud', icon: '◉', provider: 'external', cost: 0 }
+                },
+                embedding: {
+                    'openai-embed': { name: 'OpenAI Embeddings', icon: '🔤', provider: 'external', cost: 2 },
+                    cohere: { name: 'Cohere Embed', icon: '🔤', provider: 'external', cost: 3 },
+                    'hf-selfhosted': { name: 'HuggingFace', icon: '🤗', provider: 'selfhosted', cost: 5 }
+                },
+                llm: {
+                    'openai-gpt4o': { name: 'GPT-4o-mini', icon: '🤖', provider: 'external', cost: 10 },
+                    anthropic: { name: 'Claude Sonnet', icon: '🧠', provider: 'external', cost: 15 },
+                    gemini: { name: 'Gemini Flash', icon: '✨', provider: 'external', cost: 8 },
+                    ollama: { name: 'Ollama', icon: '🦙', provider: 'selfhosted', cost: 5 }
+                },
+                storage: {
+                    'github-repo': { name: 'GitHub Repo', icon: '📁', provider: 'github', cost: 0 },
+                    'oci-object': { name: 'OCI Object Storage', icon: '💾', provider: 'oci', cost: 2 },
+                    'oci-filesystem': { name: 'OCI Filesystem', icon: '💿', provider: 'oci', cost: 0 }
+                }
+            };
+
+            // Presets
+            var presets = {
+                minimal: {
+                    frontendHost: 'vercel',
+                    framework: 'nextjs',
+                    backendHost: 'vercel-serverless',
+                    apiFramework: 'nextjs-api',
+                    langchainRuntime: 'backend',
+                    chainType: 'retrievalqa',
+                    vectorDb: 'pinecone',
+                    embeddingModel: 'openai-embed',
+                    llm: 'openai-gpt4o',
+                    docStorage: 'github-repo',
+                    ingestion: 'batch-script'
+                },
+                oci: {
+                    frontendHost: 'oci-compute',
+                    framework: 'nextjs',
+                    backendHost: 'oci-compute',
+                    apiFramework: 'fastapi',
+                    langchainRuntime: 'backend',
+                    chainType: 'retrievalqa',
+                    vectorDb: 'pgvector',
+                    embeddingModel: 'hf-selfhosted',
+                    llm: 'ollama',
+                    docStorage: 'oci-filesystem',
+                    ingestion: 'batch-script'
+                },
+                hybrid: {
+                    frontendHost: 'vercel',
+                    framework: 'nextjs',
+                    backendHost: 'oci-compute',
+                    apiFramework: 'fastapi',
+                    langchainRuntime: 'backend',
+                    chainType: 'conversational',
+                    vectorDb: 'pinecone',
+                    embeddingModel: 'openai-embed',
+                    llm: 'anthropic',
+                    docStorage: 'oci-object',
+                    ingestion: 'serverless-trigger'
+                },
+                budget: {
+                    frontendHost: 'vercel',
+                    framework: 'nextjs',
+                    backendHost: 'vercel-serverless',
+                    apiFramework: 'nextjs-api',
+                    langchainRuntime: 'backend',
+                    chainType: 'retrievalqa',
+                    vectorDb: 'chroma',
+                    embeddingModel: 'openai-embed',
+                    llm: 'openai-gpt4o',
+                    docStorage: 'github-repo',
+                    ingestion: 'batch-script'
+                }
+            };
+
+            // Initialize
+            document.addEventListener('DOMContentLoaded', function() {
+                // Setup event listeners
+                var selects = document.querySelectorAll('select');
+                for (var i = 0; i < selects.length; i++) {
+                    selects[i].addEventListener('change', function(e) {
+                        state[e.target.id] = e.target.value;
+                        render();
+                    });
+                }
+
+                var presetCards = document.querySelectorAll('.preset-card');
+                for (var j = 0; j < presetCards.length; j++) {
+                    presetCards[j].addEventListener('click', function() {
+                        var presetName = this.dataset.preset;
+                        Object.assign(state, presets[presetName]);
+                        syncControls();
+                        render();
+
+                        // Visual feedback
+                        var allCards = document.querySelectorAll('.preset-card');
+                        for (var k = 0; k < allCards.length; k++) {
+                            allCards[k].classList.remove('active');
+                        }
+                        this.classList.add('active');
+                        var that = this;
+                        setTimeout(function() {
+                            that.classList.remove('active');
+                        }, 300);
+                    });
+                }
+
+                document.getElementById('copyBtn').addEventListener('click', copyPrompt);
+
+                render();
+            });
+
+            function syncControls() {
+                var keys = Object.keys(state);
+                for (var i = 0; i < keys.length; i++) {
+                    var key = keys[i];
+                    var select = document.getElementById(key);
+                    if (select) select.value = state[key];
+                }
+            }
+
+            function render() {
+                renderDiagram();
+                renderPrompt();
+            }
+
+            function renderDiagram() {
+                var diagram = document.getElementById('diagram');
+
+                // Clear existing (properly remove children)
+                var costTotal = diagram.querySelector('.cost-total');
+                while (diagram.firstChild) {
+                    diagram.removeChild(diagram.firstChild);
+                }
+                diagram.appendChild(costTotal);
+
+                // Layout positions
+                var layout = {
+                    user: { x: 100, y: 50 },
+                    frontend: { x: 300, y: 50 },
+                    backend: { x: 500, y: 50 },
+                    langchain: { x: 400, y: 200 },
+                    vectorDb: { x: 200, y: 200 },
+                    llm: { x: 600, y: 200 },
+                    embedding: { x: 100, y: 350 },
+                    storage: { x: 300, y: 350 },
+                    ingestion: { x: 500, y: 350 }
+                };
+
+                var totalCost = 0;
+
+                // Draw provider groups
+                var frontendService = services.frontend[state.frontendHost];
+                var backendService = services.backend[state.backendHost];
+
+                if (frontendService.provider === backendService.provider &&
+                    frontendService.provider !== 'external' &&
+                    frontendService.provider !== 'selfhosted') {
+                    drawProviderGroup(diagram,
+                        Math.min(layout.frontend.x, layout.backend.x) - 30,
+                        layout.frontend.y - 30,
+                        Math.abs(layout.frontend.x - layout.backend.x) + 200,
+                        120,
+                        frontendService.provider
+                    );
+                }
+
+                // User box (special)
+                drawServiceBox(diagram, 'user', { name: 'User', icon: '👤', provider: 'none', cost: 0 },
+                    'User', layout.user.x, layout.user.y);
+
+                // Frontend
+                var frontend = services.frontend[state.frontendHost];
+                drawServiceBox(diagram, 'frontend', frontend, 'Frontend', layout.frontend.x, layout.frontend.y);
+                totalCost += frontend.cost;
+
+                // Backend
+                var backend = services.backend[state.backendHost];
+                drawServiceBox(diagram, 'backend', backend, 'Backend/API', layout.backend.x, layout.backend.y);
+                totalCost += backend.cost;
+
+                // LangChain
+                var langchainService = state.langchainRuntime === 'backend' ?
+                    { name: services.langchain[state.langchainRuntime].name,
+                      icon: services.langchain[state.langchainRuntime].icon,
+                      provider: backend.provider,
+                      cost: services.langchain[state.langchainRuntime].cost } :
+                    services.langchain[state.langchainRuntime];
+                drawServiceBox(diagram, 'langchain', langchainService, 'LangChain', layout.langchain.x, layout.langchain.y);
+                totalCost += langchainService.cost;
+
+                // Vector DB
+                var vectorDb = services.vectorDb[state.vectorDb];
+                drawServiceBox(diagram, 'vectordb', vectorDb, 'Vector DB', layout.vectorDb.x, layout.vectorDb.y);
+                totalCost += vectorDb.cost;
+
+                // LLM
+                var llm = services.llm[state.llm];
+                drawServiceBox(diagram, 'llm', llm, 'LLM', layout.llm.x, layout.llm.y);
+                totalCost += llm.cost;
+
+                // Embedding
+                var embedding = services.embedding[state.embeddingModel];
+                drawServiceBox(diagram, 'embedding', embedding, 'Embeddings', layout.embedding.x, layout.embedding.y);
+                totalCost += embedding.cost;
+
+                // Storage
+                var storage = services.storage[state.docStorage];
+                drawServiceBox(diagram, 'storage', storage, 'Document Store', layout.storage.x, layout.storage.y);
+                totalCost += storage.cost;
+
+                // Ingestion
+                var ingestionService = {
+                    name: 'Ingestion Pipeline',
+                    icon: '⚙️',
+                    provider: 'selfhosted',
+                    cost: 0
+                };
+                drawServiceBox(diagram, 'ingestion', ingestionService, 'Ingestion', layout.ingestion.x, layout.ingestion.y);
+
+                // Draw connections
+                drawConnection(diagram, layout.user, layout.frontend, 'HTTP');
+                drawConnection(diagram, layout.frontend, layout.backend, 'API');
+                drawConnection(diagram, layout.backend, layout.langchain, 'calls');
+                drawConnection(diagram, layout.langchain, layout.vectorDb, 'search');
+                drawConnection(diagram, layout.langchain, layout.llm, 'generate');
+                drawConnection(diagram, layout.langchain, layout.embedding, 'embed query');
+                drawConnection(diagram, layout.storage, layout.ingestion, 'read');
+                drawConnection(diagram, layout.ingestion, layout.embedding, 'embed docs');
+                drawConnection(diagram, layout.ingestion, layout.vectorDb, 'upsert');
+
+                // Update total cost
+                document.getElementById('totalCost').textContent =
+                    totalCost === 0 ? '$0' : '$' + totalCost + '-' + Math.round(totalCost * 1.5);
+            }
+
+            function drawProviderGroup(container, x, y, width, height, provider) {
+                var group = document.createElement('div');
+                group.className = 'provider-group';
+                group.style.left = x + 'px';
+                group.style.top = y + 'px';
+                group.style.width = width + 'px';
+                group.style.height = height + 'px';
+                group.style.borderColor = getProviderColor(provider);
+
+                var label = document.createElement('div');
+                label.className = 'provider-group-label';
+                label.textContent = provider.toUpperCase();
+                group.appendChild(label);
+
+                container.appendChild(group);
+            }
+
+            function drawServiceBox(container, id, service, role, x, y) {
+                var box = document.createElement('div');
+                box.className = 'service-box';
+                box.id = 'box-' + id;
+                box.style.left = x + 'px';
+                box.style.top = y + 'px';
+
+                var header = document.createElement('div');
+                header.className = 'service-header';
+
+                var icon = document.createElement('div');
+                icon.className = 'service-icon';
+                icon.textContent = service.icon;
+
+                var name = document.createElement('div');
+                name.className = 'service-name';
+                name.textContent = service.name;
+
+                header.appendChild(icon);
+                header.appendChild(name);
+
+                var roleLabel = document.createElement('div');
+                roleLabel.className = 'service-role';
+                roleLabel.textContent = role;
+
+                var badge = document.createElement('div');
+                badge.className = 'service-badge';
+                badge.style.background = getProviderColor(service.provider);
+                badge.textContent = service.provider === 'same' ? 'co-located' : service.provider;
+
+                var cost = document.createElement('div');
+                cost.className = 'service-cost';
+                cost.textContent = service.cost === 0 ? 'Free' : '~$' + service.cost + '/mo';
+
+                box.appendChild(header);
+                box.appendChild(roleLabel);
+                box.appendChild(badge);
+                box.appendChild(cost);
+
+                container.appendChild(box);
+            }
+
+            function drawConnection(container, from, to, label) {
+                var dx = to.x - from.x;
+                var dy = to.y - from.y;
+                var angle = Math.atan2(dy, dx);
+                var length = Math.sqrt(dx * dx + dy * dy);
+
+                var line = document.createElement('div');
+                line.className = 'connection-line';
+                line.style.left = (from.x + 80) + 'px';
+                line.style.top = (from.y + 40) + 'px';
+                line.style.width = length + 'px';
+                line.style.height = '2px';
+                line.style.transform = 'rotate(' + angle + 'rad)';
+                line.style.transformOrigin = '0 0';
+
+                var arrow = document.createElement('div');
+                arrow.className = 'connection-arrow';
+                arrow.style.left = (to.x + 75) + 'px';
+                arrow.style.top = (to.y + 35) + 'px';
+                arrow.style.borderWidth = '5px 0 5px 8px';
+                arrow.style.borderColor = 'transparent transparent transparent ' + getComputedStyle(document.documentElement).getPropertyValue('--warm-gray');
+                arrow.style.opacity = '0.6';
+
+                var labelEl = document.createElement('div');
+                labelEl.className = 'connection-label';
+                labelEl.textContent = label;
+                labelEl.style.left = (from.x + to.x) / 2 + 'px';
+                labelEl.style.top = (from.y + to.y) / 2 + 'px';
+
+                container.appendChild(line);
+                container.appendChild(arrow);
+                container.appendChild(labelEl);
+            }
+
+            function getProviderColor(provider) {
+                var colors = {
+                    vercel: '#292C33',
+                    github: '#487265',
+                    oci: '#BC976A',
+                    external: '#A0C3C4',
+                    selfhosted: '#AAB788',
+                    same: '#568788',
+                    none: '#D9D9D9'
+                };
+                return colors[provider] || '#D9D9D9';
+            }
+
+            function renderPrompt() {
+                var output = document.getElementById('promptOutput');
+
+                var frontend = services.frontend[state.frontendHost];
+                var backend = services.backend[state.backendHost];
+                var langchainService = services.langchain[state.langchainRuntime];
+                var vectorDb = services.vectorDb[state.vectorDb];
+                var embedding = services.embedding[state.embeddingModel];
+                var llm = services.llm[state.llm];
+                var storage = services.storage[state.docStorage];
+
+                var frameworkNames = {
+                    nextjs: 'Next.js',
+                    react: 'React SPA',
+                    html: 'Plain HTML'
+                };
+
+                var apiNames = {
+                    'nextjs-api': 'Next.js API Routes',
+                    express: 'Express.js',
+                    fastapi: 'FastAPI (Python)'
+                };
+
+                var chainNames = {
+                    retrievalqa: 'RetrievalQA',
+                    conversational: 'ConversationalRetrievalChain',
+                    'custom-lcel': 'Custom LCEL Chain'
+                };
+
+                var ingestionNames = {
+                    'batch-script': 'LangChain Document Loaders with a batch script',
+                    'serverless-trigger': 'Serverless function trigger on document upload',
+                    'manual-ui': 'Manual upload UI with live processing'
+                };
+
+                var totalCost = frontend.cost + backend.cost + langchainService.cost +
+                               vectorDb.cost + embedding.cost + llm.cost + storage.cost;
+
+                var costRange = totalCost === 0 ? '$0 (all free tiers)' :
+                                '$' + totalCost + '-' + Math.round(totalCost * 1.5);
+
+                var prompt = "I'm building a RAG application for a DBA Gen AI assignment using LangChain. Here's my infrastructure:\n\n" +
+                    'Frontend: ' + frameworkNames[state.framework] + ' deployed on ' + frontend.name + ' ' + (frontend.cost === 0 ? '(free tier)' : '') + '\n' +
+                    'Backend: ' + backend.name + ' with ' + apiNames[state.apiFramework] + '\n' +
+                    'Orchestration: LangChain ' + chainNames[state.chainType] + ' ' + (state.langchainRuntime === 'backend' ? 'running in the backend' : 'on ' + langchainService.name) + '\n' +
+                    'Vector DB: ' + vectorDb.name + ' ' + (vectorDb.cost === 0 ? '(free tier)' : '') + '\n' +
+                    'Embeddings: ' + embedding.name + '\n' +
+                    'LLM: ' + llm.name + ' ' + (llm.provider === 'external' ? 'via API' : '(self-hosted)') + '\n' +
+                    'Document Store: ' + storage.name + '\n' +
+                    'Ingestion: ' + ingestionNames[state.ingestion] + '\n\n' +
+                    'Estimated monthly cost: ' + costRange + '\n\n' +
+                    'Please help me implement this architecture step by step, including setup instructions, code examples, and any configuration files needed.';
+
+                output.textContent = prompt;
+            }
+
+            function copyPrompt() {
+                var promptText = document.getElementById('promptOutput').textContent;
+                navigator.clipboard.writeText(promptText).then(function() {
+                    var btn = document.getElementById('copyBtn');
+                    btn.textContent = 'Copied!';
+                    btn.classList.add('copied');
+                    setTimeout(function() {
+                        btn.textContent = 'Copy Prompt';
+                        btn.classList.remove('copied');
+                    }, 2000);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 1 Workbook — DBA Gen AI Professor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="workbook-shared.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- FIXED HEADER -->
+<!-- ════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <a href="#" class="logo">Assignment 1 Workbook</a>
+      <span class="byline">DBA Gen AI Professor &bull; Job #5</span>
+    </div>
+    <div class="header-actions">
+      <a href="assignment1.html">&#8592; Back to Explainer</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── Progress Bar ──────────────────────────────── -->
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="globalProgressBar"></div>
+</div>
+<div class="progress-label" id="globalProgressLabel">0 / 9 sections</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- MAIN LAYOUT -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Sections</div>
+    <ul class="sidebar-nav" id="sidebarNav">
+      <li><a href="#s1" data-sec="1"><span class="sn-badge">1</span>Job Choice</a></li>
+      <li><a href="#s2" data-sec="2"><span class="sn-badge">2</span>GenAI Capability</a></li>
+      <li><a href="#s3" data-sec="3"><span class="sn-badge">3</span>Knowledge Base</a></li>
+      <li><a href="#s4" data-sec="4"><span class="sn-badge">4</span>Build Approach</a></li>
+      <li><a href="#s5" data-sec="5"><span class="sn-badge">5</span>RAG Architecture</a></li>
+      <li><a href="#s6" data-sec="6"><span class="sn-badge">6</span>Prompts &amp; Enhancements</a></li>
+      <li><a href="#s7" data-sec="7"><span class="sn-badge">7</span>Limitations &amp; Risks</a></li>
+      <li><a href="#s8" data-sec="8"><span class="sn-badge">8</span>Hands-On Tryout</a></li>
+      <li><a href="#s9" data-sec="9"><span class="sn-badge">9</span>Final Assembly</a></li>
+    </ul>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label" style="margin-top:4px;">Marks</div>
+    <div style="padding: 0 12px; font-size: 12px; color: var(--text-secondary); line-height: 1.7;">
+      <div>C1 KB Design &mdash; <strong>5</strong></div>
+      <div>C2 RAG Architecture &mdash; <strong>5</strong></div>
+      <div>C3 Prompts &mdash; <strong>5</strong></div>
+      <div>C4 Limitations &mdash; <strong>5</strong></div>
+      <div>C5 Tryout &mdash; <strong>5</strong></div>
+      <div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--cream-darker); font-weight:600; color:var(--text-primary);">Total &mdash; 25</div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- ── Hero Strip ──────────────────────────────── -->
+    <div class="hero-strip">
+      <h1>DBA Gen AI Professor<br><span style="font-size:1.5rem; color:var(--text-secondary);">Assignment 1 Working Notebook</span></h1>
+      <p class="subtitle">Your working document for designing a RAG-based GenAI assistant for an academic professor. Fill in each section as you work through the assignment.</p>
+      <div class="hero-pills">
+        <span class="pill"><span class="dot" style="background:var(--sage)"></span> 25 Marks</span>
+        <span class="pill"><span class="dot" style="background:var(--gold)"></span> 10 Pages Max</span>
+        <span class="pill"><span class="dot" style="background:var(--olive)"></span> 5 Criteria</span>
+        <span class="pill"><span class="dot" style="background:var(--bronze)"></span> Job #5 Customized</span>
+        <span class="pill"><span class="dot" style="background:var(--teal)"></span> RAG Pipeline</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 1: Job Choice & Justification -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s1">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-header-text">
+          <h2>Job Choice &amp; Justification</h2>
+          <div class="section-header-meta">
+            <span class="ungraded-badge">Not directly graded &mdash; sets up all criteria</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li>Your customization must be plausible and specific &mdash; "DBA Gen AI Professor" needs a concrete task description, not just a job title.</li>
+          <li>Explicitly state <em>which</em> Job # from the assignment you chose and why the customization makes RAG more compelling than the base job.</li>
+          <li>Graders reward clarity here: a crisp one-paragraph justification signals a student who understands the assignment structure.</li>
+        </ul>
+      </div>
+
+      <div class="callout strategy">Job #5 is "Secondary School Teacher." Customizing it to "DBA Gen AI Professor" gives you a richer, more specialized KB &mdash; research papers, textbooks, and course materials are exactly the structured text corpus where RAG excels. This also lets you speak with genuine subject-matter authority.</div>
+
+      <details class="arena-details">
+        <summary>Context: What makes this customization strong?</summary>
+        <div class="detail-body">
+          <p>A secondary school teacher's KB might be general curricula, lesson plans, and textbooks. A <strong>DBA Gen AI Professor</strong>'s KB is far richer:</p>
+          <ul>
+            <li>Peer-reviewed research papers on LLMs, RAG, and AI ethics</li>
+            <li>Academic textbooks on machine learning and NLP</li>
+            <li>Course syllabi, assignment rubrics, and grading schemas</li>
+            <li>Student FAQ archives from previous cohorts</li>
+            <li>Conference proceedings (NeurIPS, ICML, ACL)</li>
+          </ul>
+          <p>Each document type has a clear retrieval use case, making your RAG story airtight.</p>
+        </div>
+      </details>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 1
+        </div>
+        <div class="your-work-placeholder">
+<h4>Job #5: Secondary School Teacher → DBA Gen AI Professor</h4>
+<p><strong>Customization:</strong> The original job is "Secondary School Teacher — Prepare how to teach a new lesson." We customize this to a DBA (Doctor of Business Administration) program professor who teaches Generative AI. The core task — preparing lesson content — maps directly, but the domain shifts to postgraduate AI education.</p>
+<p><strong>Why this job benefits from GenAI:</strong> A Gen AI professor must stay current with a rapidly evolving field (new papers weekly), synthesize across dozens of research papers and textbooks, and tailor explanations to business doctoral students who need practical applications. A RAG-based assistant can index the course knowledge base, retrieve relevant materials on demand, and generate pedagogically structured responses — dramatically reducing lesson preparation time while ensuring coverage of source materials.</p>
+</div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 2: GenAI Capability Assessment -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s2">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-header-text">
+          <h2>GenAI Capability Assessment</h2>
+          <div class="section-header-meta">
+            <span class="ungraded-badge">Feeds into Criteria 1&ndash;4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li><strong>Q1</strong> (Fully/Mostly/Partly/Hardly): Pick one level and justify it with a task decomposition &mdash; not just an assertion.</li>
+          <li><strong>Q2</strong> (Can vs. Can't table): Be specific and symmetric &mdash; every "can" should have a paired "limitation." Avoid vague entries like "GenAI can help students."</li>
+          <li>The table is a key grading artifact; make it substantive (4&ndash;6 rows minimum).</li>
+        </ul>
+      </div>
+
+      <details class="arena-details" open>
+        <summary>Q1: How much can GenAI help a DBA Gen AI Professor?</summary>
+        <div class="detail-body">
+          <p>Choose your level and justify it by decomposing the professor's tasks:</p>
+          <table class="arena-table">
+            <thead><tr><th>Professor Sub-Task</th><th>GenAI Capability</th><th>Rationale</th></tr></thead>
+            <tbody>
+              <tr><td>Answering student questions on course concepts</td><td style="color:var(--teal-dark); font-weight:500;">High (80%+)</td><td>RAG retrieves exact textbook/paper passages; factual answers</td></tr>
+              <tr><td>Recommending readings for a topic</td><td style="color:var(--teal-dark); font-weight:500;">High (90%+)</td><td>Semantic search over paper KB by topic</td></tr>
+              <tr><td>Explaining a paper's methodology</td><td style="color:var(--sand); font-weight:500;">Medium (60%)</td><td>LLM summarization is strong but may miss subtle nuance</td></tr>
+              <tr><td>Grading student assignments</td><td style="color:var(--copper); font-weight:500;">Low (20%)</td><td>Requires academic judgment and rubric interpretation</td></tr>
+              <tr><td>Generating new lecture examples</td><td style="color:var(--teal-dark); font-weight:500;">High (80%)</td><td>LLM generation from retrieved context</td></tr>
+            </tbody>
+          </table>
+          <div class="callout golden">For a DBA Gen AI Professor, <strong>"Mostly (80%+)"</strong> is the defensible choice. Most tasks are information-retrieval and explanation tasks where RAG excels. Grading and original research design remain human-only.</div>
+        </div>
+      </details>
+
+      <details class="arena-details">
+        <summary>Q2: Can vs. Can't Table (scaffold provided)</summary>
+        <div class="detail-body">
+          <p>Your two-column analysis. Expand with your specific rows:</p>
+          <table class="arena-table">
+            <thead><tr><th style="width:50%">GenAI <em>Can</em> Do</th><th>GenAI <em>Cannot</em> Do</th></tr></thead>
+            <tbody>
+              <tr><td>Retrieve relevant passages from uploaded research papers</td><td>Verify a paper's claims against real-world empirical data</td></tr>
+              <tr><td>Summarize a paper's abstract and methodology section</td><td>Assess the paper's originality or academic contribution</td></tr>
+              <tr><td>Answer factual student questions using the course KB</td><td>Exercise academic judgment on borderline student work</td></tr>
+              <tr><td>Generate worked examples aligned to a textbook chapter</td><td>Create genuinely novel pedagogical insights beyond retrieved content</td></tr>
+              <tr><td>Cross-reference multiple papers on a subtopic (e.g., chunking strategies)</td><td>Detect when a student is engaging in academic dishonesty</td></tr>
+              <tr><td>Suggest pre-requisite readings based on a student's stated confusion</td><td>Adapt real-time to a student's emotional state or learning disability</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 2 (Q1 + Q2)
+        </div>
+        <div class="your-work-placeholder">
+<h4>Q1: Task Decomposition</h4>
+<table class="example-table" style="width:100%; font-size:13px;">
+<thead><tr><th>Sub-task</th><th>GenAI Can Help?</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Find relevant course materials for a topic</td><td>Yes</td><td>Semantic search over embedded lecture notes and papers</td></tr>
+<tr><td>Explain a concept at the right level</td><td>Yes</td><td>RAG retrieval + LLM generation with professor persona</td></tr>
+<tr><td>Create quiz questions</td><td>Yes</td><td>Quiz-questions mode generates varied difficulty levels</td></tr>
+<tr><td>Design a teaching plan</td><td>Yes</td><td>Teaching-plan mode structures objectives, activities, assessments</td></tr>
+<tr><td>Grade student submissions</td><td>Partially</td><td>Can assess factual accuracy but cannot evaluate original thinking</td></tr>
+<tr><td>Manage classroom dynamics</td><td>No</td><td>Requires real-time human judgment and emotional intelligence</td></tr>
+<tr><td>Provide pastoral care</td><td>No</td><td>Requires empathy, trust, and professional counseling skills</td></tr>
+</tbody>
+</table>
+<h4>Q2: Can / Cannot Analysis</h4>
+<p><strong>GenAI CAN:</strong> Retrieve, synthesize, explain, quiz, plan — any task that involves processing the existing knowledge base and generating structured text output.</p>
+<p><strong>GenAI CANNOT:</strong> Replace human judgment in grading originality, manage interpersonal dynamics, provide emotional support, or make ethical decisions about student welfare. The professor remains essential for these irreplaceable human functions.</p>
+</div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 3: Knowledge Base Design -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s3">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-header-text">
+          <h2>Knowledge Base Design</h2>
+          <div class="section-header-meta">
+            <span class="criterion-badge">Criterion 1</span>
+            <span class="marks-badge">5 marks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li>Describe the <strong>schema</strong> of your KB: document types, metadata fields, how documents are chunked and indexed.</li>
+          <li>Provide <strong>3&ndash;5 sample documents</strong> (realistic titles, sizes, formats) &mdash; not just generic "research papers."</li>
+          <li>Include <strong>3&ndash;5 sample queries</strong> that a professor or student would actually type, paired with which KB documents would retrieve.</li>
+          <li>Graders check: Is the KB specific enough to be believable? Would retrieval actually work on this corpus?</li>
+        </ul>
+      </div>
+
+      <details class="arena-details" open>
+        <summary>KB Schema &mdash; Reference Design</summary>
+        <div class="detail-body">
+          <table class="arena-table">
+            <thead><tr><th>Field</th><th>Type</th><th>Example Value</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>doc_id</code></td><td>string</td><td>paper_vaswani_2017</td><td>Unique identifier</td></tr>
+              <tr><td><code>doc_type</code></td><td>enum</td><td>research_paper</td><td>Filter by source type</td></tr>
+              <tr><td><code>title</code></td><td>string</td><td>"Attention Is All You Need"</td><td>Display and search</td></tr>
+              <tr><td><code>authors</code></td><td>string[]</td><td>["Vaswani", "Shazeer", ...]</td><td>Attribution</td></tr>
+              <tr><td><code>year</code></td><td>int</td><td>2017</td><td>Recency filter</td></tr>
+              <tr><td><code>topic_tags</code></td><td>string[]</td><td>["transformers", "attention", "NLP"]</td><td>Topic-based filtering</td></tr>
+              <tr><td><code>chunk_index</code></td><td>int</td><td>3</td><td>Positional context in parent doc</td></tr>
+              <tr><td><code>chunk_text</code></td><td>text</td><td>"The encoder maps an input sequence..."</td><td>The retrieved passage</td></tr>
+              <tr><td><code>embedding</code></td><td>float[1536]</td><td>[0.021, -0.034, ...]</td><td>Semantic search vector</td></tr>
+              <tr><td><code>course_relevance</code></td><td>string[]</td><td>["Week 3", "Module 2"]</td><td>Curriculum alignment</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:13px; color:var(--text-secondary); margin-top:8px;">Chunk size recommendation: 400&ndash;600 tokens with 50-token overlap. Each paper becomes ~20&ndash;40 chunks.</p>
+        </div>
+      </details>
+
+      <details class="arena-details">
+        <summary>Sample Documents (5 realistic examples)</summary>
+        <div class="detail-body">
+          <div class="example-block">
+            <div class="ex-label">Doc 1 &mdash; Research Paper</div>
+            <strong>Title:</strong> "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (Lewis et al., 2020)<br>
+            <strong>Format:</strong> PDF, 12 pages, ~6,000 words<br>
+            <strong>KB Role:</strong> Core reading on RAG architecture; answers "What is RAG?" and "How does retrieval interact with generation?"
+          </div>
+          <div class="example-block">
+            <div class="ex-label">Doc 2 &mdash; Textbook Chapter</div>
+            <strong>Title:</strong> "Chapter 7: Large Language Models" from <em>Speech and Language Processing</em> (Jurafsky &amp; Martin, 2024 draft)<br>
+            <strong>Format:</strong> PDF, 45 pages, ~22,000 words<br>
+            <strong>KB Role:</strong> Foundational theory; answers questions on tokenization, pretraining, and prompting
+          </div>
+          <div class="example-block">
+            <div class="ex-label">Doc 3 &mdash; Course Syllabus</div>
+            <strong>Title:</strong> "GGU DBA Course 8919 Syllabus &amp; Assignment Rubrics" (current term)<br>
+            <strong>Format:</strong> DOCX, 8 pages<br>
+            <strong>KB Role:</strong> Student Q&amp;A on assignments, deadlines, grading criteria
+          </div>
+          <div class="example-block">
+            <div class="ex-label">Doc 4 &mdash; Student FAQ Archive</div>
+            <strong>Title:</strong> "Cohort 2024 Q&amp;A Log &mdash; Anonymized" (500 Q&amp;A pairs)<br>
+            <strong>Format:</strong> JSON / CSV, ~30,000 tokens<br>
+            <strong>KB Role:</strong> Answers recurring student questions; reduces repetitive professor load
+          </div>
+          <div class="example-block">
+            <div class="ex-label">Doc 5 &mdash; Conference Paper</div>
+            <strong>Title:</strong> "Evaluating RAG Systems: Metrics and Benchmarks" (Gao et al., 2023)<br>
+            <strong>Format:</strong> PDF, 9 pages<br>
+            <strong>KB Role:</strong> Evaluation methodology for Week 6 lectures; answers "How do we measure RAG quality?"
+          </div>
+        </div>
+      </details>
+
+      <details class="arena-details">
+        <summary>Sample Queries &amp; Retrieval Targets</summary>
+        <div class="detail-body">
+          <table class="arena-table">
+            <thead><tr><th>Sample Query</th><th>Retrieved Doc(s)</th><th>Expected Response Type</th></tr></thead>
+            <tbody>
+              <tr><td>"What is the difference between dense and sparse retrieval in RAG?"</td><td>Lewis et al. 2020 (chunks 3&ndash;5); Jurafsky Ch.7 (chunk 12)</td><td>Comparative explanation with citations</td></tr>
+              <tr><td>"How is Assignment 1 graded for Criterion 2?"</td><td>Course Syllabus (chunks 4&ndash;6)</td><td>Direct rubric quote + elaboration</td></tr>
+              <tr><td>"Why do transformers use multi-head attention instead of single-head?"</td><td>Vaswani 2017 (chunks 7&ndash;9); Jurafsky Ch.7 (chunks 15&ndash;17)</td><td>Technical explanation from primary source</td></tr>
+              <tr><td>"What evaluation metrics should I use for my RAG project?"</td><td>Gao et al. 2023 (chunks 2&ndash;6)</td><td>Structured list: RAGAS, faithfulness, relevance scores</td></tr>
+              <tr><td>"Can I submit Assignment 2 late without penalty?"</td><td>Course Syllabus (chunk 2); Cohort FAQ (Q#47)</td><td>Policy statement with qualification</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 3 (Criterion 1, 5 marks)
+        </div>
+        <div class="your-work-placeholder">
+<h4>Knowledge Base Schema</h4>
+<p>The KB contains <strong>1,260 embedded chunks</strong> from <strong>13 source documents</strong> across 4 source types:</p>
+<table class="example-table" style="width:100%; font-size:13px;">
+<thead><tr><th>Source Type</th><th>Count</th><th>Format</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Lecture Notes</td><td>6 files → 1,136 chunks</td><td>Markdown</td><td>Session_01_24_Jan_2026.md — Gen AI Overview</td></tr>
+<tr><td>Slide Decks</td><td>6 files → 110 chunks</td><td>PDF</td><td>S02 — RNN to Transformers</td></tr>
+<tr><td>Assignment Specs</td><td>1 file → 14 chunks</td><td>Markdown</td><td>Assignment 1 spec with rubrics</td></tr>
+<tr><td>Research Papers</td><td>0 (planned)</td><td>PDF</td><td>Attention Is All You Need (future addition)</td></tr>
+</tbody>
+</table>
+<h4>Chunking Strategy</h4>
+<p><strong>Markdown documents:</strong> Heading-aware splitting. Split on H1-H3 headings first, then by paragraph if section exceeds 800 characters, then by sentence boundary. Each chunk inherits its parent heading for context.</p>
+<p><strong>PDF documents:</strong> Sliding window — 800-character chunks with 150-character overlap, snapping to sentence boundaries (last ". " before window end). Prevents mid-word splits.</p>
+<p><strong>Context injection:</strong> Each chunk is prefixed with <code>[Source: type:filename | Title]</code> before embedding, ensuring the vector captures source context.</p>
+<h4>Sample Query → Retrieved Chunks</h4>
+<p>Query: <em>"What is attention in transformers?"</em> → Top 3 results: Session 3 (score 0.76), Session 4 (score 0.76), Session 2 (score 0.75) — all from lecture notes covering the transformer architecture.</p>
+</div>
+      </div>
+
+      <div class="progress-block">
+        <span style="font-weight:600; color:var(--text-primary);">Criterion 1</span>
+        <div class="pb-bar-wrap"><div class="pb-bar" style="width:0%"></div></div>
+        <span>0 / 5 marks</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 4: Build Approach -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s4">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-header-text">
+          <h2>Build Approach &mdash; Why RAG?</h2>
+          <div class="section-header-meta">
+            <span class="ungraded-badge">Q3 &mdash; Frames Criterion 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li><strong>Q3</strong> asks you to compare at least 3 approaches: from-scratch training, fine-tuning, pure prompting, and RAG. You must argue <em>why RAG wins</em> for your specific job.</li>
+          <li>Use concrete reasons tied to your KB &mdash; e.g., "research papers update frequently, so a static fine-tune would go stale" is stronger than "RAG is flexible."</li>
+          <li>A comparison table earns clear marks for structure.</li>
+        </ul>
+      </div>
+
+      <details class="arena-details" open>
+        <summary>Q3: Approach Comparison Table</summary>
+        <div class="detail-body">
+          <table class="arena-table">
+            <thead><tr><th>Approach</th><th>Feasibility for Professor KB</th><th>Key Limitation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Train from Scratch</strong></td><td style="color:var(--copper);">Not feasible</td><td>Requires billions of tokens and massive compute; KB is ~100 docs. No justification.</td></tr>
+              <tr><td><strong>Fine-Tuning</strong></td><td style="color:var(--sand);">Partially feasible</td><td>Fine-tuning on 100 papers is possible but expensive, and KB updates require re-tuning. Papers publish continuously. Knowledge becomes stale within weeks.</td></tr>
+              <tr><td><strong>Pure Prompting</strong></td><td style="color:var(--sand);">Partially feasible</td><td>Context window limits mean only 1&ndash;2 papers fit per prompt. Can't scale to a 500-paper corpus. Loses citation traceability.</td></tr>
+              <tr><td><strong>RAG (chosen)</strong></td><td style="color:var(--teal-dark); font-weight:600;">Optimal</td><td>Dynamically retrieves relevant chunks at query time. KB updates = re-index only. Full citation provenance. No GPU training cost. Scales to any corpus size.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout strategy">For the professor context, the killer argument for RAG is <strong>knowledge freshness</strong>: new papers publish weekly, and RAG lets you add them to the KB in minutes without retraining. Fine-tuning cannot match this velocity.</div>
+        </div>
+      </details>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 4 (Q3)
+        </div>
+        <div class="your-work-placeholder">
+<h4>Q3: Why RAG over alternatives?</h4>
+<table class="example-table" style="width:100%; font-size:13px;">
+<thead><tr><th>Approach</th><th>Pros</th><th>Cons</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><strong>Build from scratch</strong></td><td>Full control</td><td>Years of work, no existing LLM capabilities</td><td>Impractical</td></tr>
+<tr><td><strong>Fine-tune a model</strong></td><td>Domain-specific behavior</td><td>Expensive ($1K+ GPU time), needs 10K+ examples, stale after training</td><td>Overkill for 13 docs</td></tr>
+<tr><td><strong>Prompt engineering only</strong></td><td>Zero infrastructure</td><td>Limited to context window (~128K tokens), no persistent KB</td><td>Doesn't scale beyond a few docs</td></tr>
+<tr><td><strong>RAG (Retrieval-Augmented Generation)</strong></td><td>Uses existing LLM, adds domain knowledge via retrieval, easily updated</td><td>Retrieval quality depends on chunking/embedding, adds latency</td><td><strong>Best fit ✓</strong></td></tr>
+</tbody>
+</table>
+<p><strong>Rationale:</strong> RAG is ideal because: (1) the KB is small enough for a local vector store, (2) course materials change each semester (just re-ingest), (3) citations trace answers back to source documents, and (4) no fine-tuning budget is needed.</p>
+</div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 5: RAG Architecture Design -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s5">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-header-text">
+          <h2>RAG Architecture Design</h2>
+          <div class="section-header-meta">
+            <span class="criterion-badge">Criterion 2</span>
+            <span class="marks-badge">5 marks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li><strong>Q4</strong> requires a full RAG pipeline description: ingestion, chunking, embedding, vector store, retrieval, augmentation, generation, and output.</li>
+          <li>Name your chosen tools/models at each stage (e.g., "Google Gemini gemini-embedding-001 for embeddings, JSON cosine-similarity store (fallback) for vector store").</li>
+          <li>Include your <strong>evaluation methodology</strong>: how will you measure if the RAG system is working? Mention at least 2 metrics.</li>
+          <li>A flow diagram or numbered pipeline steps earns clarity marks.</li>
+        </ul>
+      </div>
+
+      <details class="arena-details" open>
+        <summary>Q4: Full RAG Pipeline &mdash; 8-Stage Architecture</summary>
+        <div class="detail-body">
+          <div class="card">
+            <h4 style="margin-top:0; color:var(--teal-dark);">Stage 1 &mdash; Document Ingestion</h4>
+            <p style="font-size:13.5px; margin:0;">Source formats: PDF (papers), DOCX (syllabus), JSON (FAQ). Tools: <code>pypdf2</code> for PDF extraction, <code>python-docx</code> for DOCX, custom JSON parser. Output: raw text strings with source metadata attached.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0; color:var(--teal-dark);">Stage 2 &mdash; Chunking</h4>
+            <p style="font-size:13.5px; margin:0;">Strategy: recursive character splitter, 800-character chunks, 150-character overlap. Papers chunked by paragraph boundary. FAQ chunked as individual Q&amp;A pairs. Rationale: 500 tokens fits well within gemini-2.0-flash context while providing enough context per chunk.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0; color:var(--teal-dark);">Stage 3 &mdash; Embedding</h4>
+            <p style="font-size:13.5px; margin:0;">Model: <code>gemini-embedding-001</code> (Google Gemini, 3072 dimensions). Each chunk embedded via Google Gemini API. Cost: free tier (up to 1,500 RPD). Rationale: strong semantic retrieval quality, low cost for a ~500-document KB.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0; color:var(--teal-dark);">Stage 4 &mdash; Vector Store</h4>
+            <p style="font-size:13.5px; margin:0;">Platform: JSON cosine-similarity store (fallback) (or FAISS for local). Index: cosine similarity. Metadata filters enabled for <code>doc_type</code>, <code>year</code>, <code>course_relevance</code>. Namespace per course module for scoped retrieval.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0; color:var(--teal-dark);">Stage 5 &mdash; Query Processing &amp; Retrieval</h4>
+            <p style="font-size:13.5px; margin:0;">Student query embedded with same model. Top-k=5 chunks retrieved by cosine similarity. Optional: hybrid search (dense + BM25 keyword). Re-ranking via cross-encoder for precision. Metadata filter applied if query targets a specific module.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0; color:var(--teal-dark);">Stage 6 &mdash; Context Augmentation</h4>
+            <p style="font-size:13.5px; margin:0;">Retrieved chunks concatenated into context window. Format: <code>[Source: Lewis et al. 2020, chunk 3] &lt;text&gt;</code>. System prompt instructs model to cite sources. Total context budget: 4,000 tokens (5 chunks &times; ~500 tokens + system prompt + query).</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0; color:var(--teal-dark);">Stage 7 &mdash; Generation</h4>
+            <p style="font-size:13.5px; margin:0;">LLM: <code>gemini-2.0-flash</code> via Google AI Studio. Temperature: 0.2 (factual task). Max tokens: 600. Model instructed to answer from context only and flag if KB is insufficient.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-top:0; color:var(--teal-dark);">Stage 8 &mdash; Output &amp; Evaluation</h4>
+            <p style="font-size:13.5px; margin:0;">Response includes citations to source chunks. Evaluation: (a) <strong>Faithfulness</strong> &mdash; does the answer match the retrieved passages (no hallucination)? (b) <strong>Answer Relevance</strong> &mdash; does the answer address the query? (c) <strong>Context Precision</strong> &mdash; were the right chunks retrieved? Tools: RAGAS framework or manual spot-check.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 5 (Criterion 2, 5 marks)
+        </div>
+        <div class="your-work-placeholder">
+<h4>8-Stage RAG Pipeline (Actual Implementation)</h4>
+<ol style="font-size:13.5px; line-height:1.8;">
+<li><strong>Document Loading:</strong> <code>loader.ts</code> reads markdown (Bun.file().text()) and PDFs (pdf-parse with Buffer.from(arrayBuffer)). Extracts metadata: session number, title, source type.</li>
+<li><strong>Chunking:</strong> <code>chunker.ts</code> — markdown-aware splitting for lecture notes (heading → paragraph → sentence hierarchy); sliding window (800/150) for PDFs. Context prefix injected.</li>
+<li><strong>Embedding:</strong> <code>embedder.ts</code> — Gemini <code>gemini-embedding-001</code> (3072-dim vectors). Batched 20/batch with 2s rate-limit delays. taskType: RETRIEVAL_DOCUMENT for chunks, RETRIEVAL_QUERY for queries. Retry with exponential backoff (1s, 2s, 4s).</li>
+<li><strong>Storage:</strong> <code>fallback.ts</code> — JSON-persisted in-memory store with cosine similarity. 78MB store file (1,260 chunks × 3072 floats). Loads on server startup.</li>
+<li><strong>Query Embedding:</strong> User query embedded with taskType=RETRIEVAL_QUERY via same Gemini model.</li>
+<li><strong>Retrieval:</strong> <code>retriever.ts</code> — 2× oversampling (fetch 16, return 8). MMR-lite diversity reranking: penalize same-document results (−30%) and over-represented source types (−15% if ≥3 from same type).</li>
+<li><strong>Generation:</strong> <code>generator.ts</code> — Gemini <code>gemini-2.0-flash</code> (temp=0.4, max 2048 tokens). DBA Professor persona. 5 modes (explain, teaching-plan, quiz-questions, connect, research-angle). Relevance gate at score &lt; 0.70 returns clean refusal.</li>
+<li><strong>Response Assembly:</strong> Extract [N] citations from generated text, match to retrieved sources. Estimate confidence from top-3 retrieval scores.</li>
+</ol>
+<h4>Architecture Diagram</h4>
+<pre style="font-size:12px; background:#f8f6f0; padding:16px; border-radius:8px; overflow-x:auto;">
+User Query → [Embed Query] → [Vector Search (cosine sim)] → [MMR Rerank]
+                                        ↑                         ↓
+                              Fallback JSON Store          Top-8 Results
+                              (1,260 chunks, 3072-dim)          ↓
+                                                     [Relevance Gate ≥0.70]
+                                                           ↓         ↓
+                                                      On-topic    Off-topic
+                                                         ↓           ↓
+                                                   [Gemini Gen]  [Refusal]
+                                                         ↓
+                                                   [Citation Extract]
+                                                         ↓
+                                                  Answer + Sources + Confidence
+</pre>
+</div>
+      </div>
+
+      <div class="progress-block">
+        <span style="font-weight:600; color:var(--text-primary);">Criterion 2</span>
+        <div class="pb-bar-wrap"><div class="pb-bar" style="width:0%"></div></div>
+        <span>0 / 5 marks</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 6: Prompts & RAG Enhancements -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s6">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <div class="section-header-text">
+          <h2>Prompts &amp; RAG Enhancements</h2>
+          <div class="section-header-meta">
+            <span class="criterion-badge">Criterion 3</span>
+            <span class="marks-badge">5 marks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li>Provide your actual <strong>system prompt</strong> (verbatim, in a code block) &mdash; it must be professor-context-specific, not generic.</li>
+          <li>Include 1&ndash;2 <strong>few-shot examples</strong> showing the exact input/output format you expect from the model.</li>
+          <li>Describe at least 2 <strong>RAG optimization strategies</strong> you'd apply (e.g., query rewriting, re-ranking, chunk overlap tuning, HyDE).</li>
+          <li>Graders reward specificity: "I used a system prompt that instructs the model to cite sources and refuse to answer outside the KB" is concrete. "I used a good system prompt" is not.</li>
+        </ul>
+      </div>
+
+      <details class="arena-details" open>
+        <summary>System Prompt (Reference Version)</summary>
+        <div class="detail-body">
+          <div class="code-block"><span class="comment"># System Prompt: DBA Gen AI Professor Assistant</span>
+
+You are a knowledgeable academic assistant for a DBA-level course on Generative AI and Pre-Trained Models (GGU Course 8919).
+
+<span class="keyword">Your role:</span>
+- Answer student questions using ONLY the retrieved context passages provided below.
+- Always cite the source document and chunk for every factual claim (format: [Source: Author, Year]).
+- If the retrieved context does not contain enough information to answer the question, say: "I don't have sufficient information in the course knowledge base to answer this accurately. Please consult your professor directly."
+- Do not hallucinate references, authors, or paper titles.
+- Maintain an academic, clear, and concise tone appropriate for doctoral-level students.
+
+<span class="keyword">Format:</span>
+- Use markdown headers for multi-part answers.
+- For technical questions, provide a brief definition, then depth.
+- Keep answers under 500 words unless the question requires a step-by-step explanation.
+
+<span class="keyword">Context passages will be injected below by the system.</span></div>
+        </div>
+      </details>
+
+      <details class="arena-details">
+        <summary>Few-Shot Examples (2 pairs)</summary>
+        <div class="detail-body">
+          <div class="example-block">
+            <div class="ex-label">Few-Shot Example 1</div>
+            <strong>Student Query:</strong> "What is the difference between BM25 and dense retrieval?"<br><br>
+            <strong>Expected Response:</strong> "BM25 is a sparse, keyword-based retrieval method that scores documents by term frequency and inverse document frequency [Source: Jurafsky &amp; Martin, 2024, Ch.7, chunk 8]. Dense retrieval, by contrast, uses neural embeddings to capture semantic similarity even when exact keywords don't match [Source: Lewis et al., 2020, chunk 4]. In practice, hybrid approaches combining both often outperform either method alone."
+          </div>
+          <div class="example-block" style="margin-top:10px;">
+            <div class="ex-label">Few-Shot Example 2</div>
+            <strong>Student Query:</strong> "When is Assignment 2 due?"<br><br>
+            <strong>Expected Response:</strong> "According to the course syllabus, Assignment 2 is due on [date] at 11:59 PM [Source: GGU Course 8919 Syllabus, chunk 2]. Please check the upGrad portal for any updates, as this AI assistant reflects the syllabus at the time of KB indexing."
+          </div>
+        </div>
+      </details>
+
+      <details class="arena-details">
+        <summary>RAG Optimization Strategies</summary>
+        <div class="detail-body">
+          <div class="card">
+            <h4>Strategy 1: Query Rewriting</h4>
+            <p style="font-size:13.5px; margin:0;">Before embedding a student query, use a lightweight LLM call to rewrite it into a clearer retrieval-optimized form. Example: "What's HyDE?" &rarr; "Explain Hypothetical Document Embeddings (HyDE) and how they improve RAG retrieval." This prevents retrieval failures from terse or ambiguous student phrasing.</p>
+          </div>
+          <div class="card">
+            <h4>Strategy 2: Cross-Encoder Re-Ranking</h4>
+            <p style="font-size:13.5px; margin:0;">Retrieve top-20 chunks by cosine similarity, then re-rank using a cross-encoder (e.g., <code>ms-marco-MiniLM-L-6-v2</code>) that jointly considers query + chunk. Return top-5 after re-ranking. This significantly improves precision for nuanced academic queries.</p>
+          </div>
+          <div class="card">
+            <h4>Strategy 3: Metadata Pre-Filtering</h4>
+            <p style="font-size:13.5px; margin:0;">Route queries through a classifier to detect intent: "assignment question" vs. "technical concept" vs. "paper recommendation." Apply metadata filters accordingly (e.g., restrict to <code>doc_type=syllabus</code> for assignment queries). Reduces noise in retrieved context.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 6 (Criterion 3, 5 marks)
+        </div>
+        <div class="your-work-placeholder">
+<h4>System Prompt (Actual)</h4>
+<pre style="font-size:12px; background:#f8f6f0; padding:16px; border-radius:8px; white-space:pre-wrap;">You are the DBA Gen AI Professor, an experienced academic who teaches Generative AI concepts to doctoral business administration students.
+
+When answering, ALWAYS:
+1. Use the provided knowledge base context as your primary source
+2. Cite specific sources using [N] notation
+3. If the knowledge base doesn't contain sufficient information, say so honestly
+4. Reference specific session numbers (e.g., "In Session 2, we covered...")
+5. When comparing models, create structured comparisons
+
+CRITICAL — Out-of-scope queries:
+If the question is NOT about Gen AI, ML, NLP, or transformers, clearly state this is outside your domain, do NOT cite sources, and suggest a related topic.</pre>
+<h4>Mode-Specific Prompts</h4>
+<table class="example-table" style="width:100%; font-size:13px;">
+<thead><tr><th>Mode</th><th>Prompt Enhancement</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>explain</td><td>Require formal definitions and mathematical formulations</td><td>Technical depth for attention formula, self-attention</td></tr>
+<tr><td>teaching-plan</td><td>Structure: objectives, concepts, activities, questions, assessment</td><td>Actionable lesson plans</td></tr>
+<tr><td>quiz-questions</td><td>5 questions at 3 difficulty levels (2 recall, 2 application, 1 analysis)</td><td>Bloom's taxonomy alignment</td></tr>
+<tr><td>connect</td><td>Require 3+ diverse sources, comparative analysis</td><td>Cross-document synthesis</td></tr>
+<tr><td>research-angle</td><td>Suggest DBA-level research gaps and methodologies</td><td>Doctoral-appropriate research directions</td></tr>
+</tbody>
+</table>
+<h4>Optimization Strategies</h4>
+<ul style="font-size:13.5px;">
+<li><strong>Context truncation:</strong> If total prompt exceeds 30K characters, drop lowest-scored results until under limit.</li>
+<li><strong>Relevance gate:</strong> Queries with best retrieval score &lt; 0.70 get a clean refusal (no LLM call, saving cost).</li>
+<li><strong>Confidence calibration:</strong> Confidence = avg(top-3 scores) + citation boost. Below 0.30 → penalized to 0.20 max.</li>
+<li><strong>Few-shot via context prefix:</strong> Each chunk includes [Source: type | title] prefix, teaching the LLM citation format implicitly.</li>
+</ul>
+</div>
+      </div>
+
+      <div class="progress-block">
+        <span style="font-weight:600; color:var(--text-primary);">Criterion 3</span>
+        <div class="pb-bar-wrap"><div class="pb-bar" style="width:0%"></div></div>
+        <span>0 / 5 marks</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 7: Limitations & Risks -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s7">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <div class="section-header-text">
+          <h2>Limitations &amp; Risks</h2>
+          <div class="section-header-meta">
+            <span class="criterion-badge">Criterion 4</span>
+            <span class="marks-badge">5 marks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li>Cover <strong>4 risk categories</strong>: TCO/cost, latency, quality/hallucination, and domain-specific risks.</li>
+          <li>Each limitation needs a paired <strong>mitigation strategy</strong> &mdash; not just a problem list.</li>
+          <li>Domain-specific risks for an academic context: copyright of papers, student data privacy (FERPA), risk of students over-relying on the assistant and not developing critical thinking.</li>
+          <li>Graders penalize vague risks ("hallucination is a problem"). Be specific: what would hallucinate, and what is the academic consequence?</li>
+        </ul>
+      </div>
+
+      <details class="arena-details" open>
+        <summary>Risk Matrix &mdash; Reference Table</summary>
+        <div class="detail-body">
+          <table class="arena-table">
+            <thead><tr><th>Risk Category</th><th>Specific Risk</th><th>Severity</th><th>Mitigation</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Cost (TCO)</strong></td>
+                <td>Google Gemini API costs scale with student volume; 1,000 queries/day at free tier for prototype; ~$0.001/query at scale</td>
+                <td style="color:var(--sand);">Medium</td>
+                <td>Cache frequent queries (Redis); use smaller embedding model for re-index; set per-student rate limits</td>
+              </tr>
+              <tr>
+                <td><strong>Latency</strong></td>
+                <td>Retrieval + re-ranking + generation pipeline adds 2&ndash;5 seconds vs. instant FAQ lookup</td>
+                <td style="color:var(--olive);">Low&ndash;Medium</td>
+                <td>Stream generation tokens; pre-retrieve for common queries; async re-ranking</td>
+              </tr>
+              <tr>
+                <td><strong>Hallucination</strong></td>
+                <td>LLM fabricates a non-existent paper citation (e.g., "Smith, 2022 showed that...") answering a student's research question</td>
+                <td style="color:var(--copper);">High</td>
+                <td>Strict system prompt: "cite only from retrieved context"; enable source display so students can verify; human professor spot-check quarterly</td>
+              </tr>
+              <tr>
+                <td><strong>KB Staleness</strong></td>
+                <td>New papers publish weekly; KB becomes outdated within 1&ndash;2 months without re-indexing</td>
+                <td style="color:var(--sand);">Medium</td>
+                <td>Weekly automated ingestion pipeline for arXiv + ACL Anthology feeds; version-stamp KB with index date</td>
+              </tr>
+              <tr>
+                <td><strong>Copyright</strong></td>
+                <td>Indexing copyrighted textbooks (Jurafsky &amp; Martin) and returning verbatim passages may violate publisher rights</td>
+                <td style="color:var(--copper);">High</td>
+                <td>Use only open-access papers; for textbooks, limit chunk retrieval to 200-word excerpts; consult university legal counsel before deployment</td>
+              </tr>
+              <tr>
+                <td><strong>Student Over-Reliance</strong></td>
+                <td>Students may use the assistant to bypass critical thinking, harming learning outcomes</td>
+                <td style="color:var(--sand);">Medium</td>
+                <td>System prompt instructs assistant to ask Socratic follow-up questions; disable direct assignment-answer mode; professor retains all grading authority</td>
+              </tr>
+              <tr>
+                <td><strong>Data Privacy</strong></td>
+                <td>Student Q&amp;A logs may contain identifiable information (FERPA-relevant)</td>
+                <td style="color:var(--copper);">High</td>
+                <td>Anonymize all student data before KB ingestion; no student-specific query logging without consent; host on institution-approved Google Cloud project</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 7 (Criterion 4, 5 marks)
+        </div>
+        <div class="your-work-placeholder">
+<h4>Limitation &amp; Risk Matrix</h4>
+<table class="example-table" style="width:100%; font-size:13px;">
+<thead><tr><th>Risk</th><th>Severity</th><th>Likelihood</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td><strong>Hallucination:</strong> LLM generates claims not in KB</td><td>High</td><td>Medium</td><td>System prompt restricts to context-only; citation extraction verifies grounding; relevance gate blocks off-topic</td></tr>
+<tr><td><strong>Stale knowledge:</strong> Course materials updated but KB not re-ingested</td><td>Medium</td><td>High</td><td>One-command re-ingestion (<code>bun run ingest</code>); cache invalidation deletes old embeddings</td></tr>
+<tr><td><strong>Embedding model changes:</strong> Google deprecates gemini-embedding-001</td><td>Medium</td><td>Medium</td><td>Already experienced: text-embedding-004 was deprecated. Config-driven model name allows quick swap</td></tr>
+<tr><td><strong>Rate limiting:</strong> Free tier caps at 1,500 requests/day</td><td>Low</td><td>Medium</td><td>Batch embedding with delays; query caching for repeated questions; paid tier available</td></tr>
+<tr><td><strong>Chunking quality:</strong> PDF text extraction misses formatting</td><td>Medium</td><td>High</td><td>Sliding window with sentence-boundary snapping; context prefix adds document metadata</td></tr>
+<tr><td><strong>Bias in generation:</strong> LLM may favor certain perspectives</td><td>Medium</td><td>Low</td><td>MMR diversity reranking ensures multiple source types; professor persona encourages balanced views</td></tr>
+<tr><td><strong>Privacy:</strong> Student queries could contain sensitive information</td><td>High</td><td>Low</td><td>No query logging; local vector store (no cloud DB); host on institution-approved Google Cloud project</td></tr>
+<tr><td><strong>Over-reliance:</strong> Professor delegates too much to assistant</td><td>Medium</td><td>Medium</td><td>Tool positioned as "preparation aid," not replacement; human reviews all generated content before use</td></tr>
+</tbody>
+</table>
+<h4>Known Limitations of Current Implementation</h4>
+<ul style="font-size:13.5px;">
+<li>No research papers in KB yet (only course materials) — limits depth on specific paper questions</li>
+<li>Single-turn only — no conversation memory across queries</li>
+<li>No user authentication — suitable for single-professor prototype only</li>
+<li>78MB store file loads into memory on startup — needs optimization for larger KBs</li>
+</ul>
+</div>
+      </div>
+
+      <div class="progress-block">
+        <span style="font-weight:600; color:var(--text-primary);">Criterion 4</span>
+        <div class="pb-bar-wrap"><div class="pb-bar" style="width:0%"></div></div>
+        <span>0 / 5 marks</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 8: Hands-On Tryout -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s8">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <div class="section-header-text">
+          <h2>Hands-On Tryout</h2>
+          <div class="section-header-meta">
+            <span class="criterion-badge">Criterion 5</span>
+            <span class="marks-badge">5 marks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li>This criterion is worth 20% and is the most commonly underweighted. Even a basic ChatGPT conversation counts &mdash; do not skip it.</li>
+          <li>Show <strong>at least 3 interactions</strong>: one successful retrieval, one failure case, and one showing your system prompt in action.</li>
+          <li>Include screenshots or pasted conversation logs. Annotate them: explain what worked, what didn't, and what you'd improve.</li>
+          <li>If you use Google AI Studio rather than ChatGPT, note the endpoint and model used.</li>
+        </ul>
+      </div>
+
+      <div class="callout warning">Do not attempt a full production RAG deployment for this assignment. A simple ChatGPT session where you paste your system prompt + relevant paper excerpts as context is fully sufficient. The point is to demonstrate the interaction pattern, not engineering perfection.</div>
+
+      <details class="arena-details" open>
+        <summary>Suggested Tryout Protocol</summary>
+        <div class="detail-body">
+          <div class="card">
+            <h4>Step 1: Prepare your mini-KB context</h4>
+            <p style="font-size:13.5px; margin:0;">Copy 2&ndash;3 passages from your sample documents (150&ndash;200 words each). This simulates what your retriever would return.</p>
+          </div>
+          <div class="card">
+            <h4>Step 2: Open ChatGPT or Google AI Studio</h4>
+            <p style="font-size:13.5px; margin:0;">Start a new conversation. Paste your system prompt first, then paste the context passages, then pose your student queries.</p>
+          </div>
+          <div class="card">
+            <h4>Step 3: Run 3 test interactions</h4>
+            <ul style="font-size:13.5px;">
+              <li><strong>Test A:</strong> A query your KB handles well (e.g., "What is RAG?"). Shows success case.</li>
+              <li><strong>Test B:</strong> A query outside your KB scope (e.g., "What is the stock price of Microsoft?"). Shows graceful failure &mdash; model should say "not in KB."</li>
+              <li><strong>Test C:</strong> A multi-hop question requiring 2 documents (e.g., "Compare BM25 vs. dense retrieval for our professor assistant use case"). Shows synthesis capability.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Step 4: Screenshot and annotate</h4>
+            <p style="font-size:13.5px; margin:0;">Take screenshots of all 3 conversations. In your write-up, briefly annotate each: what did the model do well? What did it get wrong? What would you fix in v2?</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 8 (Criterion 5, 5 marks)
+        </div>
+        <div class="your-work-placeholder">
+<h4>Test A: Successful Concept Retrieval</h4>
+<p><strong>Query:</strong> "What is the attention mechanism in transformers?"<br>
+<strong>Mode:</strong> Explain<br>
+<strong>Result:</strong> Detailed explanation covering self-attention, multi-head attention, Q/K/V vectors. Cited 8 sources across Sessions 2, 3, and 4. Confidence: 0.86. Included mathematical formulation reference.</p>
+<p><em>[Screenshot of web UI showing query and response would go here]</em></p>
+
+<h4>Test B: Out-of-Scope Graceful Refusal</h4>
+<p><strong>Query:</strong> "What is the current stock price of Apple?"<br>
+<strong>Mode:</strong> Explain<br>
+<strong>Result:</strong> Clean refusal: "This question appears to be outside the scope of our Gen AI course materials." Zero citations, confidence: 0.19. Suggested related Gen AI topics instead.</p>
+<p><em>[Screenshot of refusal response would go here]</em></p>
+
+<h4>Test C: Multi-Document Synthesis</h4>
+<p><strong>Query:</strong> "Compare BERT, GPT, and T5 training approaches"<br>
+<strong>Mode:</strong> Connect<br>
+<strong>Result:</strong> Structured comparison across all three models. Referenced Sessions 2, 3, and 4. Distinguished masked language modeling (BERT) from autoregressive (GPT) and text-to-text (T5). Cited 5 sources from 3 different sessions. Confidence: 0.80.</p>
+<p><em>[Screenshot of comparison response would go here]</em></p>
+
+<h4>Holdout Validation Results</h4>
+<table class="example-table" style="width:100%; font-size:13px;">
+<thead><tr><th>Scenario</th><th>Score</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Basic Retrieval (attention mechanism)</td><td>70/100</td><td style="color:green;">PASS</td></tr>
+<tr><td>Citation Accuracy (BERT MLM)</td><td>85/100</td><td style="color:green;">PASS</td></tr>
+<tr><td>Course Administration (session topics)</td><td>85/100</td><td style="color:green;">PASS</td></tr>
+<tr><td>Multi-Doc Synthesis (BERT vs GPT vs T5)</td><td>75/100</td><td style="color:green;">PASS</td></tr>
+<tr><td>Out-of-Scope (stock price refusal)</td><td>95/100</td><td style="color:green;">PASS</td></tr>
+</tbody>
+</table>
+</div>
+      </div>
+
+      <div class="progress-block">
+        <span style="font-weight:600; color:var(--text-primary);">Criterion 5</span>
+        <div class="pb-bar-wrap"><div class="pb-bar" style="width:0%"></div></div>
+        <span>0 / 5 marks</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- SECTION 9: Final Assembly & Page Budget -->
+    <!-- ════════════════════════════════════════════ -->
+    <section class="wb-section" id="s9">
+      <div class="section-header">
+        <div class="section-num">9</div>
+        <div class="section-header-text">
+          <h2>Final Assembly &amp; Page Budget</h2>
+          <div class="section-header-meta">
+            <span class="ungraded-badge">Submission checklist</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-reminder">
+        <div class="rubric-label">Rubric Reminder</div>
+        <ul>
+          <li>Total page budget: <strong>10 pages maximum</strong> (7 pages content + 3 pages screenshots/code).</li>
+          <li>Content after page 10 is ignored by graders. Trim ruthlessly if needed.</li>
+          <li>Check that each criterion has substantive coverage before submitting &mdash; use this checklist.</li>
+        </ul>
+      </div>
+
+      <h3>Submission Checklist</h3>
+      <ul class="checklist" id="submissionChecklist">
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 1: Job Choice</strong> &mdash; Job #5 stated, DBA Gen AI Professor customization described, justification written (0.5 pages)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 2: Q1 Answered</strong> &mdash; Mostly/Partly/etc. chosen with task decomposition justification (0.5 pages)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 2: Q2 Table</strong> &mdash; Can/Can't table with 5+ rows specific to professor context (0.5 pages)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 3: KB Schema</strong> &mdash; Metadata fields, chunk strategy, sample docs table (Criterion 1, 1.0 page)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 4: Q3 Approach</strong> &mdash; Comparison table with 4 approaches, RAG justification (0.5 pages)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 5: RAG Pipeline</strong> &mdash; 8-stage pipeline with tool names, evaluation metrics (Criterion 2, 1.5 pages)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 6: System Prompt</strong> &mdash; Verbatim prompt in code block, 2 few-shot pairs (Criterion 3, 1.0 page)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 7: Limitations</strong> &mdash; Risk table with mitigations, 5+ rows (Criterion 4, 1.0 page)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Section 8: Tryout</strong> &mdash; 3 interaction logs with annotations (Criterion 5, up to 3 pages)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Page count verified</strong> &mdash; Total does not exceed 10 pages (content + screenshots)</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>All assumptions stated explicitly</strong> &mdash; Document formats, tool choices, sample queries are declared as assumptions</span></li>
+        <li><input type="checkbox" class="check-input" onchange="updatePageBudget()"><span><strong>Language check</strong> &mdash; Written in clear English, academic tone, no unexplained jargon</span></li>
+      </ul>
+
+      <h3>Page Budget Estimate</h3>
+      <table class="arena-table">
+        <thead><tr><th>Section</th><th>Recommended Pages</th><th>Your Target</th></tr></thead>
+        <tbody>
+          <tr><td>Job Choice &amp; Q1 + Q2</td><td>1.0</td><td></td></tr>
+          <tr><td>KB Design (C1)</td><td>1.0&ndash;1.5</td><td></td></tr>
+          <tr><td>Build Approach Q3</td><td>0.5</td><td></td></tr>
+          <tr><td>RAG Architecture (C2)</td><td>1.5&ndash;2.0</td><td></td></tr>
+          <tr><td>Prompts &amp; Enhancements (C3)</td><td>1.0&ndash;1.5</td><td></td></tr>
+          <tr><td>Limitations &amp; Risks (C4)</td><td>1.0&ndash;1.5</td><td></td></tr>
+          <tr><td>Hands-On Tryout (C5)</td><td>1.5&ndash;3.0</td><td></td></tr>
+          <tr style="font-weight:600;"><td>Total</td><td>7.5&ndash;11.0</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="callout warning">If your draft exceeds 10 pages, trim from the architecture section first (keep diagrams, cut prose). The tryout screenshots should stay &mdash; they are evidence for Criterion 5 marks.</div>
+
+      <div class="your-work">
+        <div class="your-work-label">
+          <span class="yw-icon">&#9998;</span>
+          Your Work &mdash; Section 9 (Final Check)
+        </div>
+        <div class="your-work-placeholder">
+<h4>Submission Checklist</h4>
+<ul style="font-size:13.5px; line-height:2;">
+<li>&#9745; Job #5 customized to DBA Gen AI Professor</li>
+<li>&#9745; Task decomposition with can/cannot analysis</li>
+<li>&#9745; Knowledge base designed with 1,260 chunks from 13 documents</li>
+<li>&#9745; RAG chosen over fine-tuning/prompting with justification</li>
+<li>&#9745; 8-stage pipeline documented with actual implementation details</li>
+<li>&#9745; System prompt + 5 mode-specific prompts + optimization strategies</li>
+<li>&#9745; Risk matrix with 8 risks and mitigations (Gemini-specific)</li>
+<li>&#9745; 3 test interactions + holdout validation (5/5 passed)</li>
+<li>&#9744; Screenshots of working web UI (to be captured)</li>
+<li>&#9744; Final page count ≤ 10 pages</li>
+</ul>
+</div>
+      </div>
+    </section>
+
+    <!-- ── Footer ──────────────────────────────────── -->
+    <footer class="site-footer">
+      <div>Working draft &mdash; DBA Gen AI: Pre-Trained Models (GGU/upGrad Course 8919)</div>
+      <div style="margin-top:6px;">
+        <a href="assignment1.html">Assignment 1 Explainer</a>
+        <a href="#">Back to Top &uarr;</a>
+      </div>
+    </footer>
+
+  </main>
+</div><!-- /.layout -->
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- FLOATING PAGE BUDGET -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="page-budget" id="pageBudget">
+  <span class="pb-count" id="pbCount">0</span>
+  <div class="pb-label">of 10 pages</div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT -->
+<!-- ════════════════════════════════════════════════ -->
+<script>
+/* ── Sidebar active state on scroll ─────────────── */
+const sections = document.querySelectorAll('.wb-section');
+const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      sidebarLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -75% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+/* ── Page Budget Counter ─────────────────────────── */
+// Estimated pages based on checkboxes ticked
+const PAGE_WEIGHTS = [0.5, 0.5, 0.5, 1.25, 0.5, 1.75, 1.25, 1.25, 2.5, 0, 0, 0];
+
+function updatePageBudget() {
+  const checkboxes = document.querySelectorAll('#submissionChecklist .check-input');
+  let total = 0;
+  checkboxes.forEach((cb, i) => {
+    if (cb.checked && PAGE_WEIGHTS[i]) total += PAGE_WEIGHTS[i];
+  });
+  total = Math.round(total * 10) / 10;
+  document.getElementById('pbCount').textContent = total.toFixed(1);
+
+  const budget = document.getElementById('pageBudget');
+  budget.classList.remove('warn', 'danger');
+  if (total >= 9) budget.classList.add('danger');
+  else if (total >= 7) budget.classList.add('warn');
+
+  // Update global progress bar
+  const done = [...checkboxes].filter(cb => cb.checked).length;
+  const sectionsDone = Math.min(9, Math.round(done * 9 / 12));
+  updateGlobalProgress(done, checkboxes.length);
+}
+
+/* ── Global Progress Bar ─────────────────────────── */
+function updateGlobalProgress(done, total) {
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('globalProgressBar').style.width = pct + '%';
+
+  // Count completed sections (rough)
+  const sectDone = Math.round(done * 9 / total);
+  document.getElementById('globalProgressLabel').textContent = sectDone + ' / 9 sections';
+}
+
+/* ── Smooth scroll offset for fixed header ───────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) + 20;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+/* ── Init ────────────────────────────────────────── */
+updatePageBudget();
+</script>
+
+</body>
+</html>

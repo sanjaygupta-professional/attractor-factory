@@ -6,7 +6,9 @@ node_modules/
 .env.local
 
 # Generated data (regenerable via: bun run scripts/ingest-all.ts)
+# Keep .gz (committed), ignore raw JSON (too large)
 output/professor-rag/data/fallback-store.json
+!output/professor-rag/data/fallback-store.json.gz
 output/professor-rag/data/chunks/embedded-chunks.json
 output/professor-rag/data/chunks/raw-chunks.json
 output/professor-rag/data/chunks/raw-docs.json
