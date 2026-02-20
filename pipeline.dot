@@ -1,0 +1,68 @@
+digraph BuildProfessorRAG {
+  graph [
+    goal="Build a full-stack RAG assistant for a DBA Gen AI Professor"
+    label="DBA Gen AI Professor - RAG Pipeline"
+    rankdir=TB
+  ]
+
+  start [shape=Mdiamond label="Start"]
+
+  scaffold [
+    shape=box
+    prompt="Create the project scaffold for ~/attractor-factory/ per specs/architecture.md.\n\nSteps:\n1. Create all directories: src/ingest, src/embed, src/store, src/retrieve, src/generate, src/routes, src/public, data/chunks, data/papers, scripts\n2. Write package.json with dependencies: hono@^4.6.0, chromadb@^1.9.0, @google/generative-ai@^0.21.0, pdf-parse@^1.1.1, dotenv@^16.4.5\n3. Write tsconfig.json (ESNext, bundler moduleResolution)\n4. Write src/config.ts reading all env vars with typed config object\n5. Write .env.example with all required vars (GOOGLE_API_KEY, CHROMA_URL, etc.)\n6. Write stub src/index.ts with Hono app, static file serving, and placeholder routes\n7. Run: bun install\n8. Verify: bun run src/index.ts starts without error (Ctrl-C after 3 seconds)"
+  ]
+
+  ingestion [
+    shape=box
+    prompt="Implement the knowledge base ingestion loader per specs/kb-ingestion.md.\n\nSteps:\n1. Write src/ingest/loader.ts with RawDocument interface and loadAllSources(), loadMarkdownFile(), loadPdfFile() functions\n2. Handle pdf-parse with Buffer.from(arrayBuffer) — NOT Uint8Array\n3. Implement extractSessionNumber(), deriveTitle(), makeDocId() helpers\n4. Write src/routes/ingest.ts with POST /ingest/run and GET /ingest/status endpoints\n5. Write scripts/ingest-all.ts as the full pipeline orchestrator (load->chunk->embed->store)\n6. Test loader in isolation: bun run -e \"import('./src/ingest/loader.ts').then(m => m.loadAllSources()).then(docs => console.log(docs.length))\"\n7. If course files are missing, create placeholder test files in data/ and note in comments\n8. Verify: loadAllSources() returns at least 1 RawDocument without throwing"
+  ]
+
+  embedding [
+    shape=box
+    prompt="Implement chunking and embedding per specs/chunking-embedding.md.\n\nSteps:\n1. Write src/ingest/chunker.ts with DocumentChunk interface, chunkDocuments(), chunkDocument(), slidingChunks() functions\n2. Implement markdown-aware splitting (heading -> paragraph -> sentence hierarchy)\n3. Implement PDF sliding window splitting with sentence boundary snapping\n4. Write src/embed/embedder.ts with EmbeddedChunk interface, embedChunks(), embedText(), embedQuery()\n5. Implement batch processing (20 per batch, 3s delay between batches)\n6. Implement retry with exponential backoff (3 attempts: 1s, 2s, 4s)\n7. Use taskType RETRIEVAL_DOCUMENT for chunks, RETRIEVAL_QUERY for queries\n8. Write chunk output to data/chunks/raw-chunks.json for inspection\n9. Test chunker without API: bun run -e \"import('./src/ingest/chunker.ts').then(m => console.log('Chunker OK'))\"\n10. Verify: chunk a sample text and confirm chunk count and overlap behavior"
+  ]
+
+  storage [
+    shape=box
+    prompt="Implement the vector store layer per specs/vector-store.md.\n\nSteps:\n1. Write src/store/chroma.ts with ChromaStore class implementing VectorStore interface\n2. Write src/store/fallback.ts with FallbackStore class (in-memory + JSON persistence at data/fallback-store.json)\n3. Implement cosineSimilarity() function handling zero vectors\n4. Write src/store/index.ts with VectorStore interface, StoreFilter, QueryResult types, and getStore() factory\n5. getStore() must: try ChromaDB ping, catch and fall back to FallbackStore\n6. ChromaDB upsert in batches of 100; metadata values must be scalar (string|number|boolean)\n7. FallbackStore must load from disk before first query (use async init guard)\n8. Test fallback store: set USE_FALLBACK_STORE=true, upsert 5 fake chunks, query, verify results\n9. Verify: getStore() returns a working store in both chroma and fallback modes"
+  ]
+
+  retrieval [
+    shape=box
+    prompt="Implement the retrieval pipeline per specs/retrieval.md.\n\nSteps:\n1. Write src/retrieve/retriever.ts with RetrievalRequest, RetrievalContext, AnnotatedResult interfaces\n2. Implement Retriever class with retrieve() method\n3. Implement diversityRerank() using MMR-lite algorithm (2x oversampling, penalty for same docId and overrepresented sourceType)\n4. Implement annotateResult() to strip context prefix from display text and build citationLabel\n5. Wire retriever as singleton in src/index.ts (create at startup, inject via middleware)\n6. Add GET /api/retrieve?q=...&topK=8&session=3 and POST /api/retrieve endpoints to src/routes/api.ts\n7. Add GET /api/health returning { status, storeType, docCount } to src/routes/api.ts\n8. Test: POST /api/retrieve with a sample query, verify 8 results with scores and citationLabels\n9. Verify: retrieval returns diversified results (not all from same source)"
+  ]
+
+  generation [
+    shape=box
+    prompt="Implement answer generation per specs/generation.md.\n\nSteps:\n1. Write src/generate/generator.ts with GenerationRequest, GenerationResponse, Citation, GenerationMode types\n2. Implement the SYSTEM_PROMPT constant (professor persona)\n3. Implement MODE_PROMPTS record for all 5 modes: explain, teaching-plan, quiz-questions, connect, research-angle\n4. Implement buildContextBlock() to format retrieved chunks for the prompt\n5. Implement buildUserPrompt() combining mode instruction + context block\n6. Implement Generator class with generate() method calling gemini-2.0-flash\n7. Use temperature=0.4, maxOutputTokens=2048\n8. Implement extractCitations() to identify which [N] citations appear in the answer\n9. Implement context truncation: drop lowest-score results if total prompt > 30,000 chars\n10. Wire generator as singleton in src/index.ts\n11. Add POST /api/ask (retrieve+generate) and POST /api/generate (generate-only) to routes\n12. Test: POST /api/ask with a Gen AI question, verify markdown answer with citations\n13. Verify: all 5 modes produce distinct, appropriate response formats"
+  ]
+
+  web_ui [
+    shape=box
+    prompt="Implement the web interface per specs/web-ui.md.\n\nSteps:\n1. Write src/public/index.html with full layout: header, query panel, mode buttons, filters, results panel, loading overlay, error banner\n2. Include marked.js from CDN: https://cdn.jsdelivr.net/npm/marked/marked.min.js\n3. Write src/public/app.js with: checkHealth(), askProfessor(), renderResults(), mode button handling, Ctrl+Enter shortcut, example query buttons\n4. Write src/public/style.css with CSS design tokens, two-column grid layout, source card styles, source-type color badges, cited source gold border highlight, loading spinner\n5. Ensure static files are served: app.use('/public/*', serveStatic({ root: './src' }))\n6. Add cache-busting ?v=1 to script and style tags\n7. Test: open http://localhost:3000 and verify health badge shows chunk count\n8. Test: submit a query and verify answer renders as HTML (not raw markdown)\n9. Test: verify cited sources get gold border highlight\n10. Test: verify error banner shows when query fails\n11. Verify: UI is usable on mobile (375px wide)"
+  ]
+
+  integration [
+    shape=box
+    prompt="Wire all components together, add error handling, and run end-to-end test per specs/architecture.md.\n\nSteps:\n1. Verify src/index.ts correctly initializes: getStore() -> createRetriever() -> new Generator() at startup\n2. Ensure startup logs: store type, doc count, port\n3. Add global error handler in Hono: app.onError((err, c) => c.json({ error: err.message }, 500))\n4. Run full ingestion: bun run ingest (load all sources, chunk, embed, store)\n5. Start server: bun run dev\n6. Run end-to-end smoke tests:\n   a. GET /api/health -> { status: 'ok', docCount: N > 0 }\n   b. POST /api/retrieve { query: 'transformer attention' } -> 8 results\n   c. POST /api/ask { query: 'how to teach BERT', mode: 'teaching-plan' } -> answer with citations\n   d. POST /api/ask { query: 'quiz on RAG systems', mode: 'quiz-questions' } -> quiz format\n   e. POST /api/ingest/run -> triggers re-ingestion\n7. Fix any TypeScript errors (bun run tsc --noEmit)\n8. Fix any runtime errors found during tests\n9. Verify fallback store mode: USE_FALLBACK_STORE=true bun run dev, repeat smoke tests"
+  ]
+
+  validate [
+    shape=box
+    prompt="Run holdout validation scenarios and fix any failures.\n\nValidation scenarios (run each as POST /api/ask):\n\n1. Concept explanation: { query: 'Explain the attention mechanism', mode: 'explain' }\n   PASS if: answer > 200 words, contains [N] citations, mentions 'query key value' or similar\n\n2. Teaching plan: { query: 'How to teach RAG to business students', mode: 'teaching-plan' }\n   PASS if: answer contains 'objectives' or 'learning', has structured sections, >= 2 citations\n\n3. Cross-session connection: { query: 'How do BERT and GPT relate to transformers?', mode: 'connect' }\n   PASS if: results span multiple sessions or source types (diversity check)\n\n4. Paper-grounded: { query: 'What did the Attention Is All You Need paper contribute?', mode: 'research-angle' }\n   PASS if: at least one result from sourceType='paper', citations reference paper source\n\n5. Filtered query: { query: 'key concepts', filter: { sessionNumber: 1 } }\n   PASS if: all results have sessionNumber=1\n\n6. Empty store guard: reset store, POST /api/ask -> should return 404 with helpful message\n\nFor each FAIL: diagnose root cause (chunking? embedding? retrieval? generation?), fix, re-run.\nFinal state: all 6 scenarios PASS. Document results in data/validation-results.json."
+  ]
+
+  exit [shape=Msquare label="Done"]
+
+  start -> scaffold
+  scaffold -> ingestion
+  ingestion -> embedding
+  embedding -> storage
+  storage -> retrieval
+  retrieval -> generation
+  generation -> web_ui
+  web_ui -> integration
+  integration -> validate
+  validate -> exit
+  validate -> integration [label="fix" condition="outcome=failure"]
+}

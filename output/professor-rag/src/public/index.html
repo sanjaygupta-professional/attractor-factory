@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DBA Gen AI Professor</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #2563eb;
+      --blue-light:  #dbeafe;
+      --blue-dark:   #1d4ed8;
+      --gold:        #b45309;
+      --gold-light:  #fef3c7;
+      --green:       #16a34a;
+      --green-light: #dcfce7;
+      --purple:      #7c3aed;
+      --purple-light:#ede9fe;
+      --red:         #dc2626;
+      --red-light:   #fee2e2;
+      --gray-50:     #f9fafb;
+      --gray-100:    #f3f4f6;
+      --gray-200:    #e5e7eb;
+      --gray-400:    #9ca3af;
+      --gray-600:    #4b5563;
+      --gray-700:    #374151;
+      --gray-900:    #111827;
+      --font-sans:   'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono:   'Cascadia Code', 'Fira Code', monospace;
+      --radius:      8px;
+      --shadow:      0 1px 3px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md:   0 4px 6px -1px rgba(0,0,0,.10), 0 2px 4px -1px rgba(0,0,0,.06);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .header-left { display: flex; align-items: center; gap: .75rem; }
+    .logo {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem; font-weight: 700; flex-shrink: 0;
+    }
+    header h1 { font-size: 1.05rem; font-weight: 700; color: var(--gray-900); white-space: nowrap; }
+    header p { font-size: .75rem; color: var(--gray-600); display: none; }
+    @media (min-width: 500px) { header p { display: block; } }
+
+    #health-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .72rem; font-weight: 600;
+      padding: .25rem .65rem;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      white-space: nowrap;
+      transition: background .3s, color .3s;
+    }
+    #health-badge.ok { background: var(--green-light); color: var(--green); }
+    #health-badge.err { background: var(--red-light); color: var(--red); }
+    #health-badge .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: currentColor; flex-shrink: 0;
+    }
+
+    /* ── Main layout ── */
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* ── Query area ── */
+    .query-label {
+      font-size: .8rem; font-weight: 600;
+      color: var(--gray-600); margin-bottom: .5rem;
+      text-transform: uppercase; letter-spacing: .04em;
+    }
+    #query {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: .95rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: .75rem 1rem;
+      resize: vertical;
+      min-height: 80px;
+      color: var(--gray-900);
+      background: var(--gray-50);
+      transition: border-color .2s, box-shadow .2s;
+      line-height: 1.5;
+    }
+    #query:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    }
+    #query::placeholder { color: var(--gray-400); }
+
+    /* ── Mode buttons ── */
+    .section-label {
+      font-size: .78rem; font-weight: 600; color: var(--gray-600);
+      text-transform: uppercase; letter-spacing: .04em;
+      margin-bottom: .5rem;
+    }
+    .mode-row {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+    }
+    .mode-btn {
+      padding: .35rem .75rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 999px;
+      font-size: .8rem; font-weight: 500;
+      cursor: pointer; background: #fff; color: var(--gray-700);
+      transition: all .18s;
+    }
+    .mode-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .mode-btn.active {
+      background: var(--blue); border-color: var(--blue);
+      color: #fff; box-shadow: 0 0 0 2px rgba(37,99,235,.18);
+    }
+
+    /* ── Filters ── */
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: .75rem; align-items: center;
+    }
+    .filter-row select {
+      font-size: .82rem;
+      padding: .3rem .6rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      color: var(--gray-700);
+      background: #fff;
+      cursor: pointer;
+    }
+    .filter-row select:focus { outline: none; border-color: var(--blue); }
+    .filter-row label { font-size: .8rem; color: var(--gray-600); font-weight: 500; }
+
+    /* ── Ask button ── */
+    #ask-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .6rem 1.5rem;
+      background: var(--blue); color: #fff;
+      border: none; border-radius: var(--radius);
+      font-size: .95rem; font-weight: 600;
+      cursor: pointer;
+      transition: background .18s, box-shadow .18s;
+      box-shadow: var(--shadow);
+    }
+    #ask-btn:hover { background: var(--blue-dark); box-shadow: var(--shadow-md); }
+    #ask-btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+    .hint { font-size: .75rem; color: var(--gray-400); }
+
+    /* ── Examples ── */
+    .examples-label { font-size: .8rem; color: var(--gray-600); font-weight: 500; margin-bottom: .4rem; }
+    .example-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .example-chip {
+      padding: .3rem .7rem;
+      background: var(--blue-light); color: var(--blue-dark);
+      border: none; border-radius: 999px;
+      font-size: .78rem; font-weight: 500;
+      cursor: pointer;
+      transition: background .18s;
+    }
+    .example-chip:hover { background: #bfdbfe; }
+
+    /* ── Error banner ── */
+    #error-banner {
+      display: none;
+      background: var(--red-light); border: 1px solid #fca5a5;
+      border-radius: var(--radius); padding: .75rem 1rem;
+      color: var(--red); font-size: .88rem;
+    }
+    #error-banner.show { display: block; }
+
+    /* ── Loading spinner ── */
+    #loading-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(255,255,255,.65);
+      backdrop-filter: blur(2px);
+      z-index: 500;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: .75rem;
+    }
+    #loading-overlay.show { display: flex; }
+    .spinner {
+      width: 44px; height: 44px;
+      border: 4px solid var(--gray-200);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: .88rem; color: var(--gray-600); font-weight: 500; }
+
+    /* ── Results panel ── */
+    #results { display: none; }
+    #results.show { display: block; }
+
+    .result-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .5rem;
+      margin-bottom: 1rem;
+    }
+    .result-meta { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .mode-tag {
+      font-size: .72rem; font-weight: 700;
+      padding: .2rem .6rem; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    .confidence-bar-wrap {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .75rem; color: var(--gray-600);
+    }
+    .confidence-bar {
+      width: 80px; height: 6px;
+      background: var(--gray-200); border-radius: 999px; overflow: hidden;
+    }
+    .confidence-fill {
+      height: 100%; border-radius: 999px;
+      background: var(--green); transition: width .4s ease;
+    }
+
+    /* ── Answer ── */
+    #answer-text {
+      font-size: .93rem; line-height: 1.7; color: var(--gray-900);
+    }
+    #answer-text h1, #answer-text h2, #answer-text h3 {
+      margin: 1rem 0 .5rem; font-size: 1rem; color: var(--gray-900);
+    }
+    #answer-text h1 { font-size: 1.15rem; }
+    #answer-text p { margin-bottom: .75rem; }
+    #answer-text ul, #answer-text ol { margin: .5rem 0 .75rem 1.4rem; }
+    #answer-text li { margin-bottom: .25rem; }
+    #answer-text strong { color: var(--gray-900); }
+    #answer-text code {
+      font-family: var(--font-mono);
+      font-size: .85em;
+      background: var(--gray-100);
+      padding: .1em .35em;
+      border-radius: 4px;
+    }
+    #answer-text pre {
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      padding: .75rem 1rem;
+      overflow-x: auto;
+      margin-bottom: .75rem;
+    }
+    #answer-text pre code { background: none; padding: 0; }
+    #answer-text blockquote {
+      border-left: 3px solid var(--blue);
+      padding-left: .85rem;
+      color: var(--gray-600);
+      font-style: italic;
+      margin: .5rem 0 .75rem;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px; background: var(--gray-200); margin: 1.25rem 0;
+    }
+
+    /* ── Source cards ── */
+    .sources-heading {
+      font-size: .82rem; font-weight: 700; color: var(--gray-600);
+      text-transform: uppercase; letter-spacing: .05em;
+      margin-bottom: .75rem;
+    }
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: .65rem;
+    }
+    .source-card {
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: .75rem;
+      font-size: .8rem;
+      transition: border-color .2s, box-shadow .2s;
+      background: var(--gray-50);
+    }
+    .source-card.cited {
+      border-color: var(--gold);
+      background: var(--gold-light);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+    .source-card-top {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: .5rem; margin-bottom: .4rem;
+    }
+    .citation-label {
+      font-weight: 700; font-size: .78rem;
+      color: var(--blue); flex-shrink: 0;
+    }
+    .source-card.cited .citation-label { color: var(--gold); }
+    .source-type-badge {
+      font-size: .67rem; font-weight: 700;
+      padding: .15rem .45rem; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: .04em; flex-shrink: 0;
+    }
+    .badge-markdown  { background: var(--blue-light);   color: var(--blue-dark);  }
+    .badge-slide     { background: var(--purple-light);  color: var(--purple);    }
+    .badge-paper     { background: var(--green-light);   color: var(--green);     }
+    .badge-default   { background: var(--gray-100);      color: var(--gray-700);  }
+
+    .source-title {
+      font-weight: 600; color: var(--gray-800);
+      margin-bottom: .2rem; line-height: 1.35;
+    }
+    .source-score {
+      font-size: .72rem; color: var(--gray-500); margin-bottom: .4rem;
+    }
+    .source-snippet {
+      color: var(--gray-600); line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ── Mode tag colors ── */
+    .tag-explain         { background: var(--blue-light);   color: var(--blue-dark); }
+    .tag-teaching-plan   { background: var(--green-light);  color: var(--green);     }
+    .tag-quiz-questions  { background: var(--purple-light); color: var(--purple);    }
+    .tag-connect         { background: #fce7f3;             color: #9d174d;          }
+    .tag-research-angle  { background: #fff7ed;             color: #9a3412;          }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-left">
+    <div class="logo">&#x1F393;</div>
+    <div>
+      <h1>DBA Gen AI Professor</h1>
+      <p>Doctoral Business Administration &mdash; Generative AI Knowledge Base</p>
+    </div>
+  </div>
+  <div id="health-badge"><span class="dot"></span><span id="health-text">Connecting...</span></div>
+</header>
+
+<!-- Loading overlay -->
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Retrieving and generating&hellip;</div>
+</div>
+
+<main>
+
+  <!-- Query card -->
+  <div class="card">
+    <div class="query-label">Your Question</div>
+    <textarea id="query" rows="3"
+      placeholder="Ask about Gen AI concepts, e.g. &quot;What is attention in transformers?&quot;"></textarea>
+
+    <!-- Mode -->
+    <div style="margin-top:.9rem">
+      <div class="section-label">Response Mode</div>
+      <div class="mode-row" id="mode-row">
+        <button class="mode-btn active" data-mode="explain">Explain</button>
+        <button class="mode-btn" data-mode="teaching-plan">Teaching Plan</button>
+        <button class="mode-btn" data-mode="quiz-questions">Quiz Questions</button>
+        <button class="mode-btn" data-mode="connect">Connect</button>
+        <button class="mode-btn" data-mode="research-angle">Research Angle</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div style="margin-top:.9rem">
+      <div class="section-label">Filters (optional)</div>
+      <div class="filter-row">
+        <label for="filter-type">Source type:</label>
+        <select id="filter-type">
+          <option value="">All types</option>
+          <option value="markdown">Markdown</option>
+          <option value="slide">Slides</option>
+          <option value="paper">Papers</option>
+        </select>
+        <label for="filter-session">Session:</label>
+        <select id="filter-session">
+          <option value="">All sessions</option>
+          <option value="1">Session 1</option>
+          <option value="2">Session 2</option>
+          <option value="3">Session 3</option>
+          <option value="4">Session 4</option>
+          <option value="5">Session 5</option>
+          <option value="6">Session 6</option>
+          <option value="7">Session 7</option>
+          <option value="8">Session 8</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem" class="btn-row">
+      <button id="ask-btn">&#x25B6;&#xFE0F; Ask Professor</button>
+      <span class="hint">Ctrl + Enter to submit</span>
+    </div>
+  </div>
+
+  <!-- Example queries -->
+  <div>
+    <div class="examples-label">Try an example:</div>
+    <div class="example-chips">
+      <button class="example-chip" data-q="What is attention in transformers?">What is attention in transformers?</button>
+      <button class="example-chip" data-q="Create a teaching plan for RAG" data-mode="teaching-plan">Create a teaching plan for RAG</button>
+      <button class="example-chip" data-q="Quiz me on BERT" data-mode="quiz-questions">Quiz me on BERT</button>
+    </div>
+  </div>
+
+  <!-- Error banner -->
+  <div id="error-banner"></div>
+
+  <!-- Results -->
+  <div id="results" class="card">
+    <div class="result-header">
+      <div class="result-meta">
+        <span id="mode-tag" class="mode-tag"></span>
+        <div class="confidence-bar-wrap">
+          Confidence:
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="confidence-fill"></div>
+          </div>
+          <span id="confidence-pct"></span>
+        </div>
+      </div>
+      <div id="result-found" style="font-size:.75rem;color:var(--gray-400)"></div>
+    </div>
+
+    <div id="answer-text"></div>
+
+    <div class="divider"></div>
+
+    <div class="sources-heading">Retrieved Sources</div>
+    <div class="source-grid" id="source-grid"></div>
+  </div>
+
+</main>
+
+<script>
+  // ── State ──
+  let currentMode = 'explain';
+
+  // ── Health badge ──
+  async function checkHealth() {
+    try {
+      const r = await fetch('/api/health');
+      const d = await r.json();
+      const badge = document.getElementById('health-badge');
+      const text  = document.getElementById('health-text');
+      if (d.status === 'ok') {
+        badge.className = 'ok';
+        text.textContent = `${d.storeType} · ${d.docCount} chunks`;
+      } else {
+        badge.className = 'err';
+        text.textContent = 'Store error';
+      }
+    } catch {
+      document.getElementById('health-badge').className = 'err';
+      document.getElementById('health-text').textContent = 'Offline';
+    }
+  }
+  checkHealth();
+  setInterval(checkHealth, 30000);
+
+  // ── Mode selection ──
+  document.getElementById('mode-row').addEventListener('click', (e) => {
+    const btn = e.target.closest('.mode-btn');
+    if (!btn) return;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMode = btn.dataset.mode;
+  });
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+  }
+
+  // ── Example chips ──
+  document.querySelectorAll('.example-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.getElementById('query').value = chip.dataset.q;
+      if (chip.dataset.mode) setMode(chip.dataset.mode);
+      submitQuery();
+    });
+  });
+
+  // ── Keyboard shortcut ──
+  document.getElementById('query').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.ctrlKey) {
+      e.preventDefault();
+      submitQuery();
+    }
+  });
+
+  document.getElementById('ask-btn').addEventListener('click', submitQuery);
+
+  // ── Submit ──
+  async function submitQuery() {
+    const query = document.getElementById('query').value.trim();
+    if (!query) return;
+
+    const filterType    = document.getElementById('filter-type').value;
+    const filterSession = document.getElementById('filter-session').value;
+
+    const filter = {};
+    if (filterType)    filter.sourceType     = filterType;
+    if (filterSession) filter.sessionNumber  = parseInt(filterSession);
+
+    showError(null);
+    showLoading(true);
+    document.getElementById('ask-btn').disabled = true;
+    document.getElementById('results').classList.remove('show');
+
+    try {
+      const body = { query, mode: currentMode };
+      if (Object.keys(filter).length) body.filter = filter;
+
+      const r = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({ error: r.statusText }));
+        throw new Error(err.error || r.statusText);
+      }
+
+      const data = await r.json();
+      renderResults(data, query);
+    } catch (err) {
+      showError('Request failed: ' + err.message);
+    } finally {
+      showLoading(false);
+      document.getElementById('ask-btn').disabled = false;
+    }
+  }
+
+  // ── Render results ──
+  function renderResults(data, query) {
+    // Mode tag
+    const modeTag = document.getElementById('mode-tag');
+    const modeLabels = {
+      'explain': 'Explain', 'teaching-plan': 'Teaching Plan',
+      'quiz-questions': 'Quiz', 'connect': 'Connect', 'research-angle': 'Research Angle'
+    };
+    modeTag.textContent = modeLabels[data.mode] || data.mode;
+    modeTag.className = 'mode-tag tag-' + data.mode;
+
+    // Confidence
+    const pct = Math.round((data.confidence || 0) * 100);
+    document.getElementById('confidence-fill').style.width = pct + '%';
+    document.getElementById('confidence-pct').textContent = pct + '%';
+
+    // Found count
+    document.getElementById('result-found').textContent =
+      data.citations?.length
+        ? `${data.citations.length} source(s) cited`
+        : '';
+
+    // Answer (markdown rendered)
+    const answerEl = document.getElementById('answer-text');
+    answerEl.innerHTML = typeof marked !== 'undefined'
+      ? marked.parse(data.answer || '')
+      : (data.answer || '').replace(/\n/g, '<br>');
+
+    // Source cards
+    const citedLabels = new Set((data.citations || []).map(c => c.label));
+    const grid = document.getElementById('source-grid');
+    grid.innerHTML = '';
+
+    if (data.citations && data.citations.length === 0 && (!data.sources || data.sources.length === 0)) {
+      grid.innerHTML = '<div style="color:var(--gray-400);font-size:.82rem">No sources retrieved.</div>';
+    } else {
+      // Use citations list + retrieve context if available
+      // We'll re-fetch retrieve context for source cards
+      fetchAndRenderSources(query, citedLabels, data.citations || []);
+    }
+
+    document.getElementById('results').classList.add('show');
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function fetchAndRenderSources(query, citedLabels, citations) {
+    const grid = document.getElementById('source-grid');
+    try {
+      const r = await fetch('/api/retrieve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, topK: 8 }),
+      });
+      if (!r.ok) throw new Error('retrieve failed');
+      const ctx = await r.json();
+      grid.innerHTML = '';
+
+      if (!ctx.results || ctx.results.length === 0) {
+        grid.innerHTML = '<div style="color:var(--gray-400);font-size:.82rem">No sources retrieved.</div>';
+        return;
+      }
+
+      for (const result of ctx.results) {
+        const isCited = citedLabels.has(result.citationLabel);
+        const card = document.createElement('div');
+        card.className = 'source-card' + (isCited ? ' cited' : '');
+
+        const badgeClass = {
+          markdown: 'badge-markdown', slide: 'badge-slide', paper: 'badge-paper'
+        }[result.chunk.sourceType] || 'badge-default';
+
+        card.innerHTML = `
+          <div class="source-card-top">
+            <span class="citation-label">${result.citationLabel}</span>
+            <span class="source-type-badge ${badgeClass}">${result.chunk.sourceType}</span>
+          </div>
+          <div class="source-title">${escHtml(result.chunk.title)}</div>
+          <div class="source-score">Relevance: ${(result.score * 100).toFixed(0)}%</div>
+          <div class="source-snippet">${escHtml(result.displayText || '')}</div>
+        `;
+        grid.appendChild(card);
+      }
+    } catch {
+      // Fall back to citation list only
+      grid.innerHTML = '';
+      for (const citation of citations) {
+        const card = document.createElement('div');
+        card.className = 'source-card cited';
+        card.innerHTML = `
+          <div class="source-card-top">
+            <span class="citation-label">${escHtml(citation.label)}</span>
+          </div>
+          <div class="source-title">${escHtml(citation.title)}</div>
+          <div class="source-score">${escHtml(citation.source)}</div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+  }
+
+  // ── Helpers ──
+  function showLoading(show) {
+    document.getElementById('loading-overlay').classList.toggle('show', show);
+  }
+  function showError(msg) {
+    const banner = document.getElementById('error-banner');
+    if (msg) { banner.textContent = msg; banner.classList.add('show'); }
+    else      { banner.classList.remove('show'); }
+  }
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+</body>
+</html>

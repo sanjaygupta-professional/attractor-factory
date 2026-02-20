@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.local
+
+# Generated data (regenerable via: bun run scripts/ingest-all.ts)
+output/professor-rag/data/fallback-store.json
+output/professor-rag/data/chunks/embedded-chunks.json
+output/professor-rag/data/chunks/raw-chunks.json
+output/professor-rag/data/chunks/raw-docs.json
+
+# Harness state
+.harness-state.json
+
+# Bun lockfile (optional — include if you want reproducible builds)
+# bun.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# PDF output (large, regenerable)
+output/professor-rag/assignment1-workbook.pdf

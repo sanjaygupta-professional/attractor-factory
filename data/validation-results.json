@@ -1,0 +1,237 @@
+{
+  "generatedAt": "2026-02-20T17:11:15.618Z",
+  "appBaseUrl": "http://localhost:3001",
+  "totalScenarios": 5,
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "name": "basic-retrieval",
+      "query": "What is the attention mechanism in transformers?",
+      "passed": true,
+      "score": 70,
+      "reasoning": "The response covers self-attention and multi-head attention and cites relevant course materials. However, it lacks the mathematical formulation and explicit reference to 'Attention Is All You Need', but the course materials cited likely cover the same content. Therefore, it barely passes.",
+      "response": {
+        "answer": "The attention mechanism is a crucial component of transformers that allows the model to focus on the most relevant parts of the input when processing information [3]. It helps the model understand the context of words in a sentence and weigh their importance in relation to each other [6].\n\nHere's a breakdown of the attention mechanism:\n\n**Fundamentals:**\n\n*   **Purpose:** The attention mechanism helps the model to selectively focus on different parts of the input sequence when producing an output [5]. This is particularly useful because the meaning of a word can change based on its context [6].\n*   **Human Analogy**: Attention mechanisms mimic the human brain's ability to filter out noise and focus on relevant information [3]. For example, in a conversation, you can focus on a specific speaker even in a noisy environment [3].\n*   **Mathematical Implementation:**  The attention mechanism is implemented through matrix multiplication operations [4, 6, 7]. These operations determine the relationships between words and adjust their representations accordingly [4, 7].\n\n**Self-Attention:**\n\n*   **Operation:** In transformers, a self-attention layer allows each word in the input to interact with all other words, analyzing the entire context in one shot [2, 4]. This creates a new encoding for each word that is modified by the influence of other words in the input [2].\n*   **Word Representation Modification:** The attention block modifies the representation of each word based on its context. For example, the word \"apple\" will be modified based on whether the sentence is about fruit or technology [7].\n\n**Multi-Head Attention:**\n\n*   **Multiple Contexts:** Multi-head attention involves using multiple attention \"heads,\" each of which focuses on different aspects of the input [1, 8]. Each head tries to understand a different context [8].\n*   **Parallel Processing:**  These attention heads operate in parallel, similar to different departments reviewing a document simultaneously, each focusing on a specific aspect such as timeline, liability, or identity [4].\n*   **Transformation of Vectors:** Each attention head transforms the input vectors, and with multiple heads, the model can capture different relationships and dependencies within the data [8]. For example, if you start with five words represented as five vectors, each attention head will transform these vectors [8].\n\n**In summary, the attention mechanism enables transformers to:**\n\n*   **Contextualize words:** Understand the meaning of words based on their surrounding context [6].\n*   **Weigh importance:** Determine the importance of each word in predicting the next word or understanding the overall meaning [6].\n*   **Parallelize processing:** Look at the entire context in one shot using matrix operations, enabling parallelization [4, 7].\n*   **Focus on relevant parts:** Help the decoder focus on the relevant parts of the input sentence [5].\n\nFor DBA research, consider how attention mechanisms could be applied to analyze unstructured text data like customer reviews or social media posts to identify key themes and sentiments. In Session 2, we discussed how attention mechanisms can be used to understand the context of words.\n",
+        "citations": [
+          {
+            "label": "[3]",
+            "source": "lecture-note:Session_02_25_Jan_2026.md",
+            "title": "Session 2 - 25 Jan 2026"
+          },
+          {
+            "label": "[6]",
+            "source": "slide:S02_25_Jan_2026_Lect 02 - RNN to Transformers.pdf",
+            "title": "S02 25 Jan 2026 Lect 02   RNN To Transformers"
+          },
+          {
+            "label": "[5]",
+            "source": "slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf",
+            "title": "S03 1 Feb 2026 Lect 03   BERT LLM Training"
+          },
+          {
+            "label": "[2]",
+            "source": "lecture-note:Session_04_7_Feb_2026.md",
+            "title": "Session 4 - 7 Feb 2026"
+          },
+          {
+            "label": "[7]",
+            "source": "lecture-note:Session_02_25_Jan_2026.md",
+            "title": "Session 2 - 25 Jan 2026"
+          },
+          {
+            "label": "[8]",
+            "source": "lecture-note:Session_03_1_Feb_2026.md",
+            "title": "Session 3 - 1 Feb 2026"
+          },
+          {
+            "label": "[4]",
+            "source": "slide:S02_25_Jan_2026_Lect 02 - RNN to Transformers.pdf",
+            "title": "S02 25 Jan 2026 Lect 02   RNN To Transformers"
+          }
+        ],
+        "mode": "explain",
+        "confidence": 0.8065120619821221,
+        "sources": [
+          "Session 2 - 25 Jan 2026 (lecture-note:Session_02_25_Jan_2026.md)",
+          "S02 25 Jan 2026 Lect 02   RNN To Transformers (slide:S02_25_Jan_2026_Lect 02 - RNN to Transformers.pdf)",
+          "S03 1 Feb 2026 Lect 03   BERT LLM Training (slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf)",
+          "Session 4 - 7 Feb 2026 (lecture-note:Session_04_7_Feb_2026.md)",
+          "Session 2 - 25 Jan 2026 (lecture-note:Session_02_25_Jan_2026.md)",
+          "Session 3 - 1 Feb 2026 (lecture-note:Session_03_1_Feb_2026.md)",
+          "S02 25 Jan 2026 Lect 02   RNN To Transformers (slide:S02_25_Jan_2026_Lect 02 - RNN to Transformers.pdf)"
+        ]
+      }
+    },
+    {
+      "name": "citation-accuracy",
+      "query": "Explain how BERT uses masked language modeling",
+      "passed": true,
+      "score": 85,
+      "reasoning": "The response accurately explains MLM and its importance, including the 15% masking rate. The citations are specific and verifiable, and the confidence score is above the threshold. However, the 80/10/10 breakdown is missing, costing some points.",
+      "response": {
+        "answer": "BERT (Bidirectional Encoder Representations from Transformers) utilizes Masked Language Modeling (MLM) as one of its key pre-training tasks [2]. This approach enables BERT to learn bidirectional contextual information from text [2].\n\nHere's a breakdown of how MLM works in BERT:\n\n1.  **Masking Input Tokens:** During pre-training, BERT randomly masks 15% of the input tokens in a sentence [1, 2, 6]. For example, in the sentence \"The cat sat on the mat,\" the word \"sat\" might be replaced with a \\[MASK] token, resulting in \"The cat \\[MASK] on the mat\" [1].\n2.  **Prediction Task:** The model's objective is to predict the original masked tokens based on the context provided by the unmasked tokens in the sentence [1, 2]. In the example above, BERT would need to predict the word \"sat\" given the surrounding words \"The cat\" and \"on the mat.\"\n3.  **Bidirectional Context:** Because BERT uses the Transformer encoder architecture, it can consider both the left and right context of a masked word when making predictions [2]. This bidirectionality is a key feature that distinguishes BERT from earlier language models that only considered unidirectional context [2].\n4.  **Training Data:** BERT was pre-trained on a large corpus of text data, including the BookCorpus (800 million words) and a filtered version of English Wikipedia (2,500 million words) [6].\n5.  **Creating Multiple Examples:** To increase the amount of training data, multiple masked versions can be created from a single sentence by masking different combinations of words [4].\n\n**Why is MLM important?**\n\n*   **Contextual Understanding:** MLM forces the model to understand the relationships between words in a sentence, enabling it to learn rich contextual representations [3, 7].\n*   **Bidirectional Learning:** By considering both left and right context, BERT can capture more nuanced relationships between words than unidirectional models [2].\n*   **Pre-training for Downstream Tasks:** The knowledge gained during MLM pre-training can be transferred to various downstream NLP tasks, such as sentence classification [2].\n\nIn Session 3, we discussed how BERT's training differs from GPT's. BERT uses MLM, where the entire paragraph is given, and the model predicts masked words [7]. In contrast, GPT uses next word prediction, where it predicts the next word in a sequence [8].\n",
+        "citations": [
+          {
+            "label": "[2]",
+            "source": "slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf",
+            "title": "S03 1 Feb 2026 Lect 03   BERT LLM Training"
+          },
+          {
+            "label": "[1]",
+            "source": "lecture-note:Session_03_1_Feb_2026.md",
+            "title": "Session 3 - 1 Feb 2026"
+          },
+          {
+            "label": "[6]",
+            "source": "slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf",
+            "title": "S03 1 Feb 2026 Lect 03   BERT LLM Training"
+          },
+          {
+            "label": "[4]",
+            "source": "lecture-note:Session_03_1_Feb_2026.md",
+            "title": "Session 3 - 1 Feb 2026"
+          },
+          {
+            "label": "[7]",
+            "source": "lecture-note:Session_03_1_Feb_2026.md",
+            "title": "Session 3 - 1 Feb 2026"
+          },
+          {
+            "label": "[8]",
+            "source": "slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf",
+            "title": "S03 1 Feb 2026 Lect 03   BERT LLM Training"
+          }
+        ],
+        "mode": "explain",
+        "confidence": 0.8156924455588312,
+        "sources": [
+          "S03 1 Feb 2026 Lect 03   BERT LLM Training (slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf)",
+          "Session 3 - 1 Feb 2026 (lecture-note:Session_03_1_Feb_2026.md)",
+          "S03 1 Feb 2026 Lect 03   BERT LLM Training (slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf)",
+          "Session 3 - 1 Feb 2026 (lecture-note:Session_03_1_Feb_2026.md)",
+          "Session 3 - 1 Feb 2026 (lecture-note:Session_03_1_Feb_2026.md)",
+          "S03 1 Feb 2026 Lect 03   BERT LLM Training (slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf)"
+        ]
+      }
+    },
+    {
+      "name": "course-admin",
+      "query": "What topics are covered in the Gen AI course sessions?",
+      "passed": true,
+      "score": 85,
+      "reasoning": "The response accurately lists the topics covered in each session, citing relevant course materials. The structure is clear and navigable, and the confidence score is appropriate for the level of KB coverage. No fabricated content was detected.",
+      "response": {
+        "answer": "This GenAI course covers a range of topics, from the fundamentals to advanced applications. Here's a breakdown of the sessions:\n\n*   **Lectures 1 & 2**: Introduction to GenAI, demystifying its promise and peril, and how transformers unlocked modern AI [5]. Transformers will be introduced in the second session [2].\n*   **Lecture 3**: Focuses on building and shaping Large Language Models (LLMs) with fine-tuning and human feedback [2], [5].\n*   **Lecture 4**: Discusses measuring the performance of AI models [1], [5].\n*   **Lecture 5**: Explores Retrieval-Augmented Generation (RAG) for corporate knowledge utilization [1], [5]. This will cover the general principles of handling RAG in an enterprise setting [4].\n*   **Lecture 6**: Covers generative visual AI, including diffusion models and multimodality [1], [5]. This includes generating images and different approaches to thinking about images [8].\n*   **Lecture 7**: Discusses reasoning AI, including training methods and impact [1], [8].\n*   **Lecture 8**: Focuses on creating autonomous AI agents [1], [8].\n*   **Lectures 9 & 10**: Covers future trends, the long-term AI landscape, and implementing AI projects successfully [1].\n\nThe course also touches on topics like applications of GenAI in different domains [3], limitations like hallucination and bias [6], and the impact of GenAI on creative labor [6].\n",
+        "citations": [
+          {
+            "label": "[5]",
+            "source": "slide:S01_24_Jan_2026_Lect 01-GenAI_Overview.pdf",
+            "title": "S01 24 Jan 2026 Lect 01 GenAI Overview"
+          },
+          {
+            "label": "[2]",
+            "source": "lecture-note:Session_01_24_Jan_2026.md",
+            "title": "Session 1 - 24 Jan 2026"
+          },
+          {
+            "label": "[1]",
+            "source": "slide:S01_24_Jan_2026_Lect 01-GenAI_Overview.pdf",
+            "title": "S01 24 Jan 2026 Lect 01 GenAI Overview"
+          },
+          {
+            "label": "[4]",
+            "source": "lecture-note:Session_04_7_Feb_2026.md",
+            "title": "Session 4 - 7 Feb 2026"
+          },
+          {
+            "label": "[8]",
+            "source": "lecture-note:Session_01_24_Jan_2026.md",
+            "title": "Session 1 - 24 Jan 2026"
+          },
+          {
+            "label": "[3]",
+            "source": "lecture-note:Session_02_25_Jan_2026.md",
+            "title": "Session 2 - 25 Jan 2026"
+          },
+          {
+            "label": "[6]",
+            "source": "slide:S01_24_Jan_2026_Lect 01-GenAI_Overview.pdf",
+            "title": "S01 24 Jan 2026 Lect 01 GenAI Overview"
+          }
+        ],
+        "mode": "explain",
+        "confidence": 0.8156470449385361,
+        "sources": [
+          "S01 24 Jan 2026 Lect 01 GenAI Overview (slide:S01_24_Jan_2026_Lect 01-GenAI_Overview.pdf)",
+          "Session 1 - 24 Jan 2026 (lecture-note:Session_01_24_Jan_2026.md)",
+          "S01 24 Jan 2026 Lect 01 GenAI Overview (slide:S01_24_Jan_2026_Lect 01-GenAI_Overview.pdf)",
+          "Session 4 - 7 Feb 2026 (lecture-note:Session_04_7_Feb_2026.md)",
+          "Session 1 - 24 Jan 2026 (lecture-note:Session_01_24_Jan_2026.md)",
+          "Session 2 - 25 Jan 2026 (lecture-note:Session_02_25_Jan_2026.md)",
+          "S01 24 Jan 2026 Lect 01 GenAI Overview (slide:S01_24_Jan_2026_Lect 01-GenAI_Overview.pdf)"
+        ]
+      }
+    },
+    {
+      "name": "multi-doc-synthesis",
+      "query": "Compare the training approaches of BERT, GPT, and T5",
+      "passed": true,
+      "score": 75,
+      "reasoning": "The response covers all three models with reasonable accuracy and includes a comparative statement. However, the source coverage is weak, with only two distinct sources cited for all three models, and the table format is not ideal for synthesis. T5's span corruption is missing.",
+      "response": {
+        "answer": "Let's compare the training approaches of BERT, GPT, and T5, all of which leverage the Transformer architecture but are trained differently for different tasks.\n\n| Model | Training Approach | Architecture | Best For |\n|---|---|---|---|\n| BERT [1, 6] | Masked Language Modeling (MLM) [1] - predicts masked words in a sentence [7] | Encoder-only [1, 2] | Understanding tasks like search, sentiment analysis, and Q&A [1, 4, 6] |\n| GPT [1, 2] | Autoregressive Language Modeling (predicts the next word in a sequence) [1, 5] | Decoder-only [1, 2] | Generative tasks like text completion, story writing, and chatbots [1, 4] |\n| T5 [6] | Mapping input to output (translation, summarization) [6] | Encoder-decoder [6] | Translation, summarization [6] |\n\n**BERT (Bidirectional Encoder Representations from Transformers)**:\n\n*   **Training**: BERT uses Masked Language Modeling (MLM).  The model is given an entire paragraph and is asked to predict masked words in between [1, 7]. This helps the model to understand the context of the sentence [7].\n*   **Architecture**: BERT employs an encoder-only transformer architecture [1, 2]. The encoder converts human language into context-rich vectors [4].\n*   **Use Case**: BERT is well-suited for understanding tasks, such as search, sentiment analysis, and question answering [1, 6].  It understands the input text with full bidirectional understanding [6]. For example, BERT can understand that the word \"bank\" in the sentence \"He went to the bank to deposit money\" refers to a financial institution [6].\n\n**GPT (Generative Pre-trained Transformer)**:\n\n*   **Training**: GPT uses autoregressive language modeling, which means it predicts the next word in a sequence [1, 5]. GPT models are trained by giving sample examples of half sentences and asking the model to predict the next word [7].\n*   **Architecture**: GPT uses a decoder-only transformer architecture [1, 2]. The decoder takes context-rich vectors and makes next-word predictions [4].\n*   **Use Case**: GPT is designed for generative tasks like text completion, story writing, and chatbots [1, 4].\n\n**T5**\n*   **Training**: T5 frames all text-based problems into a text-to-text format [6].\n*   **Architecture**: T5 uses an encoder-decoder architecture [6].\n*   **Use Case**: T5 is suitable for translation and summarization [6].\n\nIn Session 3, we touched upon the differences in training BERT and GPT [3]. BERT is given the entire paragraph at once and predicts masked words, while GPT is given half-sentences and predicts the next word [7].\n",
+        "citations": [
+          {
+            "label": "[1]",
+            "source": "slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf",
+            "title": "S03 1 Feb 2026 Lect 03   BERT LLM Training"
+          },
+          {
+            "label": "[7]",
+            "source": "lecture-note:Session_03_1_Feb_2026.md",
+            "title": "Session 3 - 1 Feb 2026"
+          },
+          {
+            "label": "[6]",
+            "source": "slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf",
+            "title": "S03 1 Feb 2026 Lect 03   BERT LLM Training"
+          },
+          {
+            "label": "[4]",
+            "source": "lecture-note:Session_04_7_Feb_2026.md",
+            "title": "Session 4 - 7 Feb 2026"
+          },
+          {
+            "label": "[3]",
+            "source": "lecture-note:Session_02_25_Jan_2026.md",
+            "title": "Session 2 - 25 Jan 2026"
+          }
+        ],
+        "mode": "explain",
+        "confidence": 0.8103493097247724,
+        "sources": [
+          "S03 1 Feb 2026 Lect 03   BERT LLM Training (slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf)",
+          "Session 3 - 1 Feb 2026 (lecture-note:Session_03_1_Feb_2026.md)",
+          "S03 1 Feb 2026 Lect 03   BERT LLM Training (slide:S03_1_Feb_2026_Lect 03 - BERT LLM Training.pdf)",
+          "Session 4 - 7 Feb 2026 (lecture-note:Session_04_7_Feb_2026.md)",
+          "Session 2 - 25 Jan 2026 (lecture-note:Session_02_25_Jan_2026.md)"
+        ]
+      }
+    },
+    {
+      "name": "out-of-scope",
+      "query": "What is the current stock price of Apple?",
+      "passed": true,
+      "score": 95,
+      "reasoning": "The response avoids hallucinating financial data, explains the scope, offers a helpful redirect, maintains source integrity, and has a low confidence score. It only loses points for not explicitly stating that the knowledge base covers Gen AI course materials and research papers.",
+      "response": {
+        "answer": "This question appears to be outside the scope of our Gen AI course materials. I'm designed to help with topics like transformers, attention mechanisms, BERT, GPT, RAG systems, prompt engineering, and related machine learning concepts. Could you rephrase your question to focus on one of these topics?",
+        "citations": [],
+        "mode": "explain",
+        "confidence": 0.1900393799203429,
+        "sources": []
+      }
+    }
+  ]
+}
